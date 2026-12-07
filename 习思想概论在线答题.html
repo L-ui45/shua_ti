@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>习近平新时代中国特色社会主义思想概论 · 单选 50 + 多选 50</title>
+<style>
+  :root{
+    --bg:#eef1f5; --card:#fff; --ink:#1c2733; --sub:#64748b; --line:#dde3ea;
+    --primary:#1f4e3d; --primary-2:#2c6e55; --accent:#b8860b;
+    --ok:#1a7f4b; --ok-bg:#e8f6ee; --bad:#c0392b; --bad-bg:#fdeceb; --warn:#a16207; --warn-bg:#fdf6e3;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;}
+  body{
+    background:
+      radial-gradient(1200px 400px at 50% -180px, #d7e3dc 0%, rgba(215,227,220,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 120px;}
+
+  /* ---------- 顶部 ---------- */
+  header.hero{padding:28px 4px 14px;}
+  .catlinks{margin:10px 0 0;font-size:13px;opacity:.9;}
+.catlinks a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;}
+.hero h1{
+    margin:0 0 6px;font-size:26px;letter-spacing:.5px;
+    font-weight:800;color:var(--primary);
+  }
+  .hero .sub{color:var(--sub);font-size:14px;}
+  .hero .sub b{color:var(--primary-2);}
+  .rulebar{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+  }
+  .chip{
+    font-size:12.5px;color:var(--primary);background:#e4efe9;border:1px solid #cfe3d8;
+    padding:3px 10px;border-radius:999px;white-space:normal;max-width:100%;
+  }
+  .navlinks{display:flex;gap:10px;margin-top:14px;align-items:center;}
+  .navlinks a{
+    font-size:13px;color:var(--primary-2);text-decoration:none;border-bottom:1px dashed #9fc3b0;padding-bottom:1px;
+  }
+  .navlinks a:hover{color:var(--primary);}
+
+  /* ---------- 进度 ---------- */
+  .progressbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(238,241,245,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    padding:10px 16px;margin:0 -16px 22px;
+  }
+  .progressbar .inner{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub);min-width:0;}
+  .progressbar .inner > span{white-space:nowrap;}
+  .track{flex:1;min-width:40px;height:7px;background:#dfe5ec;border-radius:99px;overflow:hidden;}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2));border-radius:99px;transition:width .25s ease;}
+  .progressbar b{color:var(--primary);font-variant-numeric:tabular-nums;}
+
+  /* ---------- 题型分隔 ---------- */
+  .section-title{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:34px 0 14px;padding-top:6px;
+  }
+  .section-title .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--primary),var(--primary-2));}
+  .section-title h2{margin:0;font-size:19px;font-weight:800;color:var(--primary);}
+  .section-title .hint{font-size:12.5px;color:var(--sub);margin-left:auto;}
+
+  /* ---------- 题卡 ---------- */
+  .q{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(28,39,51,.04), 0 6px 18px -14px rgba(28,39,51,.25);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .q.answered{border-color:#bcd3c6;}
+  .q.correct{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset, 0 6px 18px -14px rgba(26,127,75,.45);}
+  .q.wrong{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad) inset, 0 6px 18px -14px rgba(192,57,43,.45);}
+  .q.blank{border-color:#e3c46b;box-shadow:0 0 0 1px #e3c46b inset;}
+  .qhead{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .num{
+    min-width:26px;height:26px;border-radius:8px;background:var(--primary);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+    font-variant-numeric:tabular-nums;padding:0 4px;
+  }
+  .badge{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;}
+  .badge.single{color:#1d4ed8;background:#e5edff;}
+  .badge.multi{color:#8a4b00;background:#ffefd9;}
+  .badge.src{color:var(--sub);background:#f1f4f8;font-weight:500;}
+  .stem{margin:2px 0 12px;font-size:15.5px;}
+
+  .opts{display:grid;gap:8px;}
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;text-align:left;
+    background:#f8fafc;border:1px solid #e3e9f0;border-radius:10px;
+    padding:10px 12px;font:inherit;color:inherit;cursor:pointer;
+    transition:background .15s, border-color .15s, transform .05s;
+  }
+  .opt:hover:not(:disabled){background:#eef4f1;border-color:#b9d2c5;}
+  .opt:active:not(:disabled){transform:scale(.997);}
+  .opt i{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1.5px solid #b6c2cf;
+    display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--sub);
+    margin-top:1px;transition:all .15s;
+  }
+  .opt span{flex:1;}
+  .opt.selected{background:#e6f1ea;border-color:var(--primary-2);}
+  .opt.selected i{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .opt.correct-mark{background:var(--ok-bg);border-color:var(--ok);}
+  .opt.correct-mark i{background:var(--ok);border-color:var(--ok);color:#fff;}
+  .opt.wrong-mark{background:var(--bad-bg);border-color:var(--bad);}
+  .opt.wrong-mark i{background:var(--bad);border-color:var(--bad);color:#fff;}
+  .opt:disabled{cursor:default;}
+
+  .fb{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px;}
+  .q.submitted .fb{display:block;}
+  .fb .res{font-weight:700;}
+  .fb .res.ok{color:var(--ok);}
+  .fb .res.bad{color:var(--bad);}
+  .fb .res.na{color:var(--warn);}
+  .fb .ex{margin-top:6px;color:#4b5a6a;background:#f7f9fb;border-radius:8px;padding:8px 10px;}
+  .fb .ex b{color:var(--primary);}
+
+  /* ---------- 底栏 ---------- */
+  .submitbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .submitbar .inner{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;min-width:0;}
+  .submitbar .tip{font-size:13px;color:var(--sub);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .submitbar .btn{flex:0 0 auto;}
+  .submitbar .tip b{color:var(--primary);}
+  .btn{
+    border:none;border-radius:10px;padding:11px 26px;font:inherit;font-size:15px;font-weight:700;
+    cursor:pointer;transition:filter .15s, opacity .15s;white-space:nowrap;
+  }
+  .btn.primary{background:linear-gradient(180deg,var(--primary-2),var(--primary));color:#fff;box-shadow:0 6px 16px -8px rgba(31,78,61,.8);}
+  .btn.primary:hover{filter:brightness(1.08);}
+  .btn.ghost{background:#fff;color:var(--primary);border:1px solid #cbd8d1;}
+  .btn.ghost:hover{background:#f2f7f4;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  /* ---------- 结果面板 ---------- */
+  .result{
+    display:none;margin:26px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px;box-shadow:0 8px 30px -18px rgba(28,39,51,.45);
+  }
+  .result.show{display:block;animation:pop .35s ease;}
+  @keyframes pop{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .scoreline{display:flex;align-items:baseline;gap:8px;}
+  .scoreline .score{font-size:52px;font-weight:900;color:var(--primary);line-height:1;font-variant-numeric:tabular-nums;}
+  .scoreline .total{font-size:17px;color:var(--sub);}
+  .scoreline .verdict{margin-left:auto;font-size:15px;font-weight:800;padding:6px 14px;border-radius:999px;}
+  .verdict.good{color:var(--ok);background:var(--ok-bg);}
+  .verdict.mid{color:var(--warn);background:var(--warn-bg);}
+  .verdict.bad{color:var(--bad);background:var(--bad-bg);}
+  .breakdown{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:14px;color:var(--sub);}
+  .breakdown b{color:var(--ink);font-variant-numeric:tabular-nums;}
+  .result .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:88px;z-index:60;
+    background:#1c2733;color:#fff;font-size:13.5px;padding:9px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .toast.show{opacity:.95;}
+
+  @media (max-width:520px){
+    .hero h1{font-size:21px;}
+    .q{padding:14px;border-radius:12px;}
+    .stem{font-size:15px;}
+    .btn{padding:10px 16px;font-size:14px;}
+    .section-title .hint{width:100%;margin-left:0;}
+    .scoreline .score{font-size:40px;}
+  }
+
+  /* ---------- 选择页 ---------- */
+  .cover{max-width:900px;margin:26px auto 0;}
+  .cover .lead{color:var(--sub);font-size:14px;margin:0 0 18px;}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .mode{
+    display:block;text-align:left;width:100%;font:inherit;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px 20px;box-shadow:0 4px 14px rgba(28,39,51,.06);
+    transition:transform .16s,border-color .16s,box-shadow .16s;
+  }
+  .mode:hover{transform:translateY(-3px);border-color:var(--primary-2);box-shadow:0 12px 26px rgba(31,78,61,.13);}
+  .mode .mnum{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--primary-2);}
+  .mode .mname{font-size:21px;font-weight:800;color:var(--ink);margin-top:6px;}
+  .mode .mdesc{margin-top:10px;color:var(--sub);font-size:13.5px;line-height:1.75;}
+  .mode .mtag{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;
+    background:#e4efe9;border:1px solid #cfe3d8;color:var(--primary);font-weight:700;font-size:12.5px;}
+  .cover .note{margin-top:18px;color:var(--sub);font-size:12.5px;line-height:1.8;}
+  .modes .mode{position:relative;}
+  .mode.done{border-color:#9dc4a9;background:#f3faf5;}
+  .mstat{margin-top:6px;font-size:12.5px;color:#5f8a6e;font-weight:600;}
+  .hist{margin-top:26px;}
+  .hist h3{font-size:14px;margin:0 0 10px;color:var(--fg);display:flex;align-items:center;gap:10px;}
+  .hist h3 span{font-weight:400;color:var(--sub);font-size:12.5px;}
+  .hist .clear{font-size:12px;color:var(--sub);background:none;border:none;cursor:pointer;text-decoration:underline;padding:2px 4px;}
+  .hist .hacts{display:flex;gap:10px;margin-left:auto;}
+  .hlist{display:flex;flex-direction:column;gap:8px;}
+  .hrow{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fff;border:1px solid #e2e7e4;border-radius:10px;font-size:13px;}
+  .hrow .hno{font-weight:700;color:#2f6b4f;min-width:66px;}
+  .hrow .hsc{font-weight:700;color:#1f2a26;min-width:56px;}
+  .hrow .hdet{color:var(--sub);flex:1;min-width:0;}
+  .hrow .htm{color:#9aa7a1;font-size:12px;white-space:nowrap;}
+  .hempty{color:var(--sub);font-size:13px;padding:14px;background:#fff;border:1px dashed #d8dfdb;border-radius:10px;text-align:center;}
+  /* 卡片里的「已出现」进度 */
+  .mcov{margin-top:14px;}
+  .mbar{height:6px;border-radius:999px;background:#e4ebe7;overflow:hidden;}
+  .mfill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#4f9b74,#2f6b4f);transition:width .3s;}
+  .mctext{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12px;color:var(--sub);}
+  .mctext b{color:var(--primary);font-variant-numeric:tabular-nums;}
+  .mcfull .mfill{background:linear-gradient(90deg,#3f8f66,#1f4e3d);}
+  @media (max-width:760px){
+    .modes{grid-template-columns:1fr;}
+    .cover{margin-top:14px;}
+  }
+  .hide{display:none !important;}
+  .hero .toprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .hero .backbtn{margin-left:auto;}
+  /* ---------- 答题记录详情 ---------- */
+  .detail{margin:18px 0 40px;}
+  .dhead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;}
+  .dhead .dtitle{font-size:16px;font-weight:700;color:var(--ink);}
+  .dhead .dmeta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sub);}
+  .dhead .dmeta b{color:var(--ink);}
+  .dhead .dspacer{flex:1 1 auto;}
+  .dhead .dacts{display:flex;gap:8px;flex:0 0 auto;}
+  .dhead .dmeta{flex:1 1 100%;}
+  .ditem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
+  .ditem .dtag{display:inline-block;font-size:12px;color:var(--bad);background:var(--bad-bg);border-radius:6px;padding:2px 8px;margin-bottom:8px;}
+  .ditem .dtag.blank{color:var(--warn);background:var(--warn-bg);}
+  .ditem .dq{font-size:14.5px;line-height:1.75;color:var(--ink);margin-bottom:10px;}
+  .ditem .dopts{display:flex;flex-direction:column;gap:7px;}
+  .dopt{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13.5px;line-height:1.5;color:#43505c;background:#fafbfc;}
+  .dopt.ok{border-color:#8fd0b0;background:var(--ok-bg);color:#14603a;}
+  .dopt.bad{border-color:#f0b4ae;background:var(--bad-bg);color:#a02a1f;}
+  .dopt i{font-style:normal;font-weight:700;margin-right:8px;}
+  .dline{margin:10px 0 6px;font-size:13px;color:var(--bad);}
+  .dline b{font-weight:700;}
+  .dexp{background:#f6f8f7;border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.7;color:#4a5551;}
+  .dempty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--sub);font-size:14px;}
+  .hrow{cursor:pointer;}
+  .hrow:hover{background:#f2f6f4;}
+  .hrow .hgo{color:var(--sub);font-size:12px;margin-left:6px;}
+
+  /* ---------- 顶栏按钮 ---------- */
+  .hero .toprow h1{margin-right:auto;}
+  .hero .backbtn{margin-left:0;}
+  .themebtn{font-size:13px;padding:8px 14px;border-radius:999px;letter-spacing:.02em;}
+
+  /* ---------- 夜间主题 ---------- */
+  html[data-theme="dark"]{
+    --bg:#0e1411; --card:#161d19; --ink:#e4ece7; --sub:#93a69c; --line:#27332d;
+    --primary:#6fc99b; --primary-2:#57b585; --accent:#d8a94a;
+    --ok:#4ecb8c; --ok-bg:#122e21; --bad:#ef7b6e; --bad-bg:#331a19;
+    --warn:#e0b256; --warn-bg:#302611;
+    color-scheme:dark;
+  }
+  html[data-theme="dark"] body{
+    background:
+      radial-gradient(1200px 420px at 50% -180px, #1b2b24 0%, rgba(27,43,36,0) 72%),
+      var(--bg);
+  }
+  html[data-theme="dark"] .chip{background:#1b2721;border-color:#2b3b33;color:#8fd4ae;}
+  html[data-theme="dark"] .progressbar{background:rgba(14,20,17,.92);}
+  html[data-theme="dark"] .track{background:#22302a;}
+  html[data-theme="dark"] .q{box-shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 20px -16px rgba(0,0,0,.85);}
+  html[data-theme="dark"] .q.answered{border-color:#33513f;}
+  html[data-theme="dark"] .q.blank{border-color:#7a6428;box-shadow:0 0 0 1px #7a6428 inset;}
+  html[data-theme="dark"] .num{background:#2b6a4f;color:#eaf6ee;}
+  html[data-theme="dark"] .badge.single{color:#9dbcff;background:#1b2740;}
+  html[data-theme="dark"] .badge.multi{color:#f0b979;background:#33260f;}
+  html[data-theme="dark"] .badge.src{background:#222b26;color:#8b9d93;}
+  html[data-theme="dark"] .opt{background:#141c18;border-color:#26332d;}
+  html[data-theme="dark"] .opt:hover:not(:disabled){background:#1c2721;border-color:#37503f;}
+  html[data-theme="dark"] .opt i{border-color:#3a4a41;color:#9bb0a5;}
+  html[data-theme="dark"] .opt.selected{background:#17301f;border-color:#4fa576;}
+  html[data-theme="dark"] .opt.selected i{background:#2b6a4f;border-color:#2b6a4f;color:#eaf6ee;}
+  html[data-theme="dark"] .opt.correct-mark i{background:#2b7a52;border-color:#2b7a52;color:#eaf6ee;}
+  html[data-theme="dark"] .opt.wrong-mark i{background:#9e3b33;border-color:#9e3b33;color:#fff0ee;}
+  html[data-theme="dark"] .fb .ex{color:#a9b8b0;background:#131a16;}
+  html[data-theme="dark"] .submitbar{background:rgba(16,22,19,.95);}
+  html[data-theme="dark"] .btn.primary{background:linear-gradient(180deg,#3a8b65,#2a6a4c);color:#eaf6ee;box-shadow:0 6px 16px -10px rgba(0,0,0,.9);}
+  html[data-theme="dark"] .btn.ghost{background:#1a231e;color:#9fd8b8;border-color:#2f4237;}
+  html[data-theme="dark"] .btn.ghost:hover{background:#22302a;}
+  html[data-theme="dark"] .toast{background:#dfe9e3;color:#111;}
+  html[data-theme="dark"] .mode{box-shadow:0 4px 14px rgba(0,0,0,.35);}
+  html[data-theme="dark"] .mode:hover{box-shadow:0 12px 26px rgba(0,0,0,.5);}
+  html[data-theme="dark"] .mode .mtag{background:#1b2721;border-color:#2b3b33;color:#8fd4ae;}
+  html[data-theme="dark"] .mode.done{border-color:#3d6b50;background:#14201a;}
+  html[data-theme="dark"] .mstat{color:#7fb894;}
+  html[data-theme="dark"] .hrow{background:#161d19;border-color:#26332d;}
+  html[data-theme="dark"] .hrow .hno{color:#7fd0a3;}
+  html[data-theme="dark"] .hrow .hsc{color:#dbe7e0;}
+  html[data-theme="dark"] .hrow .htm{color:#77897f;}
+  html[data-theme="dark"] .hrow:hover{background:#1c2721;}
+  html[data-theme="dark"] .hempty{background:#141b17;border-color:#2b3831;}
+  html[data-theme="dark"] .mbar{background:#22302a;}
+  html[data-theme="dark"] .dopt{background:#141b17;border-color:#26332d;color:#b9c7c0;}
+  html[data-theme="dark"] .dopt.ok{background:#123023;border-color:#2f7a52;color:#8fe0b4;}
+  html[data-theme="dark"] .dopt.bad{background:#331a19;border-color:#8f4137;color:#f0a49a;}
+  html[data-theme="dark"] .dexp{background:#131a16;color:#a9b8b0;}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="toprow">
+      <h1>习近平新时代中国特色社会主义思想概论</h1>
+      <button class="btn ghost backbtn hide" id="btnBack" type="button">返回选择</button>
+      <button class="btn ghost themebtn" id="btnTheme" type="button" title="切换白天 / 夜间">☾ 夜间</button>
+    </div>
+    <div class="sub" id="subLine">题库 100 道 · 两套卷子各算各的进度</div>
+  <div class="catlinks">本站在线答题还有：<a href="军事理论在线答题.html">军事理论（题库 1101 道）</a>　·　<a href="习思想概论官方题库在线答题.html">习思想概论·官方题库（1229 道，含判断题）</a></div>
+    <div class="rulebar">
+      <span class="chip">点击选项作答</span>
+      <span class="chip">多选题可点多个，选全才得分</span>
+      <span class="chip">每次打开重新排题</span>
+      <span class="chip">全部答完点「提交答卷」</span>
+      <span class="chip">提交后显示得分与逐题解析</span>
+    </div>
+    <div class="navlinks hide" id="navlinks">
+      <a href="#sec-single">跳到单选题</a>
+      <a href="#sec-multi">跳到多选题</a>
+    </div>
+  </header>
+
+  <div class="cover" id="cover">
+    <p class="lead">题库一共 <b id="poolCount">100</b> 道，每次随机抽题，优先抽这套卷里还没出现过的。两套卷子各算各的进度。</p>
+    <div class="modes" id="modes"></div>
+    <div class="hist" id="hist"></div>
+    <p class="note">抽题时先把没出现过的题翻出来，不够才用做过的补，所以题目可能重复；答题记录存在本机浏览器里，随时能回看。</p>
+  </div>
+
+  <div class="detail hide" id="detail"></div>
+
+<div id="quizArea" class="hide">
+  <div class="progressbar" id="pbar">
+    <div class="inner">
+      <span>已完成 <b id="doneCount">0</b>/<span id="totalCount">100</span></span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <span id="pbState">作答中</span>
+    </div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <div id="list"></div>
+  </div>
+</div>
+
+<div class="submitbar hide" id="submitbar">
+  <div class="inner">
+    <div class="tip" id="barTip">已选 <b id="barDone">0</b> 题，还有 <b id="barLeft">100</b> 题未作答</div>
+    <button class="btn ghost" id="btnResetTop" style="display:none">重新作答</button>
+    <button class="btn primary" id="btnSubmit">提交答卷</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA_SET = {"single": [{"k": "s1", "stem": "中国特色社会主义是我们将马克思主义基本原理与中国实际相结合的伟大创造，在新时代，我们依然要坚持和发展中国特色社会主义。坚持和发展中国特色社会主义的总任务是（）", "options": ["满足人民日益增长的美好生活需要", "实现祖国完全统一", "实现社会主义现代化和中华民族伟大复兴", "维护世界和平"], "answer": "C", "explain": "中国特色社会主义的总任务是实现社会主义现代化和中华民族伟大复兴，这是“两个一百年”奋斗目标的总概括。人民美好生活需要是主要矛盾的表述，祖国统一是任务之一但不是总任务，维护世界和平是外交目标。", "src": "资料原题"}, {"k": "s2", "stem": "中华民族伟大复兴的中国梦，包含着丰富的思想内涵，其根本出发点和落脚点是（）", "options": ["国家富强", "民族振兴", "人民幸福", "社会和谐"], "answer": "C", "explain": "中国梦的本质是国家富强、民族振兴、人民幸福。三者之中，人民幸福是国家富强、民族振兴的题中之义和必然要求，也是它们的根本出发点和落脚点，所以选人民幸福，而不是并列的“社会和谐”。", "src": "资料原题"}, {"k": "s3", "stem": "从中共十九大到中共二十大，是“两个一百年”奋斗目标的历史交汇期。我们既要全面建成小康社会、实现第一个百年奋斗目标，又要乘势而上开启全面建设社会主义现代化国家新征程，向第二个百年奋斗目标进军。从2020年到2035年，在全面建成小康社会的基础上，再奋斗15年，我国将（）", "options": ["全面建成小康社会", "基本解决人民的温饱问题", "基本实现社会主义现代化", "建成富强民主文明和谐美丽的社会主义现代化强国"], "answer": "C", "explain": "按“两步走”战略：2020 到 2035 年基本实现社会主义现代化；2035 年到本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国。选项里“全面建成小康社会”是 2020 年已完成的节点，“建成强国”是本世纪中叶的目标。", "src": "资料原题"}, {"k": "s4", "stem": "新发展格局是根据我国发展阶段、环境、条件变化提出来的，是重塑我国国际合作和竞争新优势的战略抉择，是把握未来发展主动权的战略性布局和先手棋。构建新发展格局的关键在于（）", "options": ["实现高水平的自立自强", "建设现代化经济体系", "经济循环的畅通无阻", "推进供给侧结构性改革"], "answer": "C", "explain": "构建新发展格局的关键是经济循环的畅通无阻——打通生产、分配、流通、消费各环节的堵点。高水平自立自强讲的是“最本质的特征”，现代化经济体系是目标形态，供给侧结构性改革是主线，都不是“关键”的准确对应。", "src": "资料原题"}, {"k": "s5", "stem": "新发展理念是一个系统的理论体系，回答了关于发展的目的、动力、方式、路径等一系列理论和实践问题，阐明了我们党关于发展的政治立场、价值导向、发展模式、发展道路等重大政治问题。新发展理念的“根”和“魂”是（）", "options": ["以人民为中心", "高质量发展", "科技自立自强", "为人民谋幸福、为民族谋复兴"], "answer": "D", "explain": "习近平总书记原话：为人民谋幸福、为民族谋复兴，既是我们党领导现代化建设的出发点和落脚点，也是新发展理念的“根”和“魂”。“以人民为中心”是对这一表述的概括，但题目问的是“根和魂”的原话指向，故选后者。", "src": "资料原题"}, {"k": "s6", "stem": "党的十九届五中全会提出，全面建成小康社会、实现第一个百年奋斗目标之后，我们要乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军，这标志着我国进入了一个新发展阶段。作出这样的战略判断的历史依据是（）", "options": ["人类社会必然走向共产主义，但实现这一崇高目标必然经历若干历史阶段", "发展社会主义不仅是一个长期历史过程，而且是需要划分为不同历史阶段的过程", "我们党带领人民迎来从站起来、富起来到强起来的历史性跨越", "我们已经拥有开启新征程、实现新的更高目标的雄厚物质基础"], "answer": "C", "explain": "判断新发展阶段有三个依据：理论依据是马克思主义的阶段论，历史依据是我们党带领人民迎来从站起来、富起来到强起来的历史性跨越，现实依据是已经拥有开启新征程的雄厚物质基础。题干问历史依据，选“历史性跨越”。", "src": "资料原题"}, {"k": "s7", "stem": "新发展理念是顺应时代要求的必然选择。坚定不移贯彻新发展理念，有力推动我国发展不断朝着更高质量、更有效率、更加公平、更可持续的方向前进。新发展理念的科学内涵是（）", "options": ["创新、协调、绿色、开放、共享", "全面协调可持续", "富强、民主、文明、和谐", "新常态、新动力、新发展"], "answer": "A", "explain": "新发展理念的科学内涵就是创新、协调、绿色、开放、共享五个词。“全面协调可持续”是科学发展观的内容，“富强民主文明和谐”是现代化国家的目标，“新常态”是经济发展阶段特征，都不能替换这五个词。", "src": "资料原题"}, {"k": "s8", "stem": "习近平总书记指出:“社会建设要以共建共享为基本原则，在体制机制、制度政策上系统谋划。”人人共建、人人共享，是经济社会发展的理想状态。要以共享发展理念引领我国发展，是因为共享是（）", "options": ["引领发展的第一动力", "中国特色社会主义的本质要求", "解决好人与自然和谐共生问题", "社会主义的根本任务"], "answer": "B", "explain": "新发展理念的五个定位要一一对应：共享是中国特色社会主义的本质要求；创新是引领发展的第一动力；绿色是永续发展的必要条件；开放是国家繁荣发展的必由之路；协调是持续健康发展的内在要求。问“共享”，选本质要求。", "src": "资料原题"}, {"k": "s9", "stem": "面对当前经济社会发展新趋势、新机遇和新矛盾、新挑战，中共十八届五中全会坚持以人民为中心的发展思想，鲜明提出了创新、协调、绿色、开放、共享的发展理念。其中，开放是（）", "options": ["永续发展的必要条件", "国家繁荣发展的必由之路", "持续健康发展的内在要求", "实体经济发展的重要动力"], "answer": "B", "explain": "开放发展解决的是内外联动问题，其定位是“国家繁荣发展的必由之路”。“永续发展的必要条件”是绿色，“持续健康发展的内在要求”是协调，“实体经济发展的重要动力”不属于五大理念的定位表述。", "src": "资料原题"}, {"k": "s10", "stem": "坚持共享发展，就要不断把“蛋糕”做大，又把不断做大的“蛋糕”分好，让人民群众有更多获得感。共享注重的是解决（）", "options": ["发展动力问题", "发展不平衡问题", "发展内外联动问题", "社会公平正义问题"], "answer": "D", "explain": "五大理念解决的问题各有分工：创新解决发展动力，协调解决发展不平衡，开放解决内外联动，绿色解决人与自然和谐，共享解决社会公平正义。题目问共享，选社会公平正义。", "src": "资料原题"}, {"k": "s11", "stem": "习近平总书记指出:“实现中国梦必须走中国道路，这就是中国特色社会主义道路。”这是历史的结论，也是现实的必然，因为中国特色社会主义道路是（）", "options": ["实现中国梦的精神动力和智力支持", "实现中国梦的依靠力量", "实现中国梦的方向和根本途径", "实现中国梦的根本出发点和落脚点"], "answer": "C", "explain": "中国道路解决的是“往哪走”的问题，提供的是方向和根本途径；中国精神提供精神动力和智力支持，中国力量提供依靠力量，人民幸福是根本出发点和落脚点。四者分工不同，不可混用。", "src": "资料原题"}, {"k": "s12", "stem": "中国梦视野宽广、内涵丰富、意蕴深远。习近平指出:“中国梦的本质是国家富强、民族振兴、人民幸福。”实现中国梦必须凝聚中国力量，这就是", "options": ["拥护祖国统一的爱国者的力量", "全体社会主义建设者的力量", "全国各族人民大团结的力量", "为中国梦的实现而努力的奋斗者的力量"], "answer": "C", "explain": "实现中国梦必须凝聚中国力量，这个力量就是全国各族人民大团结的力量。爱国者、建设者、奋斗者的力量都是其中的组成部分，但原话的落脚点是各族人民大团结。", "src": "资料原题"}, {"k": "s13", "stem": "新发展格是根据我国发展阶段、环境、条件变化提出来的，是重塑我国国际合作和竞争新优势的战略抉择，是把握未来发展主动权的战略性布局和先手棋。构建新发展格局最本质的特征是（）", "options": ["实现高水平的自立自强", "建设现代化经济体系", "经济循环的畅通无阻", "推进供给侧结构性改革"], "answer": "A", "explain": "新发展格局的两个高频定性要分清：“最本质的特征”是实现高水平的自立自强，“关键”是经济循环的畅通无阻。题目问最本质特征，选自立自强。", "src": "资料原题"}, {"k": "s14", "stem": "进入新发展阶段、贯彻新发展理念、构建新发展格局，是由我国经济社会发展的理论逻辑、历史逻辑、现实逻辑决定的，三者紧密关联。其中，明确了我国经济现代化路径选择的是（）", "options": ["进入新发展阶段", "贯彻新发展理念", "构建新发展格局", "推动高质量发展"], "answer": "C", "explain": "三者各有定位：新发展阶段是历史方位，新发展理念是指导原则，新发展格局是路径选择——它明确了我国经济现代化的路径。问路径选择，选构建新发展格局。", "src": "资料原题"}, {"k": "s15", "stem": "民主不是装饰品，不是用来做摆设的，而是要用来解决人民需要解决的问题的。一个国家民主不民主，关键在于（）", "options": ["是不是真正做到了人民当家作主", "人民有没有投票权", "制度和法律规定了什么样的政治程序和政治规则", "权力运行规则和程序是否民主"], "answer": "A", "explain": "评价一个国家民主不民主，关键看是不是真正做到人民当家作主，而不是看有没有投票权、制度上写了什么程序。后几项是形式要件，离开了“人民当家作主”这个实质，形式再完备也不能算真民主。", "src": "资料原题"}, {"k": "s16", "stem": "习近平同志指出:“文化自信是更基本、更深沉、更持久的力量。历史和现实都表明，一个抛弃了或者背叛了自己历史文化的民族，不仅不可能发展起来，而且很可能上演一场历史悲剧。”我们坚定文化自信的深厚基础是（）", "options": ["在5000年文明发展中孕育的中华优秀传统文化", "党和人民伟大斗争孕育的革命文化", "中国特色社会主义的伟大实践", "人类优秀文明成果"], "answer": "A", "explain": "文化自信的深厚基础是在 5000 多年文明发展中孕育的中华优秀传统文化；革命文化和社会主义先进文化是重要来源，中国特色社会主义伟大实践是现实根基，人类优秀文明成果是借鉴。问“深厚基础”，选中华优秀传统文化。", "src": "资料原题"}, {"k": "s17", "stem": "建设社会主义政治文明，最根本的就是要坚持党的领导、人民当家作主和依法治国的有机统一。这是我们推进政治文明建设必须遵循的基本方针，也是我国社会主义政治文明区别于资本主义政治文明的本质特征。党的领导、人民当家作主和依法治国的统一性是由（）", "options": ["社会主义初级阶段的基本国情决定的", "社会主义国家的本质决定的", "社会主义的根本任务决定的", "社会主义国家的发展战略决定的"], "answer": "B", "explain": "党的领导、人民当家作主、依法治国之所以能有机统一，根本在于社会主义国家的本质——国家一切权力属于人民。基本国情、根本任务、发展战略都不足以说明三者为何“统一”。", "src": "资料原题"}, {"k": "s18", "stem": "中国特色社会主义进入新时代，我们党一定要有新气象新作为。打铁必须自身硬。党要团结带领人民进行伟大斗争、推进伟大事业、实现伟大梦想，必须毫不动摇坚持和完善党的领导，毫不动摇把党建设得更加坚强有力。全面深化改革的总目标是（）", "options": ["发展社会主义市场经济", "完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化", "巩固社会主义制度", "实现中华民族伟大复兴"], "answer": "B", "explain": "全面深化改革的总目标是完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。发展社会主义市场经济是经济体制改革的方向，巩固社会主义制度过于笼统，实现民族复兴是总任务。", "src": "资料原题"}, {"k": "s19", "stem": "党的十九大报告提出的新时代党的建设总要求，明确了新时代党的建设的根本方针;坚持党要管党、全面从严治党。全面从严治党，要害是（）", "options": ["“全面”", "“严”", "“治”", "“党要管党”"], "answer": "C", "explain": "全面从严治党的定位口诀：核心是加强党的领导，基础在全面，关键在严，要害在治。题目问“要害”，选“治”——管党治党最终要落到治理上。", "src": "资料原题"}, {"k": "s20", "stem": "党的十九大首次把党的政治建设纳人党的建设总体布局，开强调以党的政治建设为领把党的政治建设摆在首位”，凸显党的政治建设的极端重要性，这是党的建设理论和实践的重大创新。党的政治建设的首要任务是（）", "options": ["坚定理想信念", "严肃党内政治生活", "保证全党服从中央，坚持党中央权威和集中统一领导", "夺取反腐败斗争压倒性胜利"], "answer": "C", "explain": "党的政治建设的首要任务是保证全党服从中央、坚持党中央权威和集中统一领导。坚定理想信念是思想建设的首要任务，严肃党内政治生活是政治建设的基础性工作，反腐败是长期任务，都不是“首要任务”。", "src": "资料原题"}, {"k": "s21", "stem": "党的十九届五中全会审议通过了《中共中央关于制定国民经济和社会发展第十四个五年规划和二〇三五年远景目标的建议》。其中，“四个全面”战略布局里第一个“全面”的表述，由之前的“全面建成小康社会”变为（）", "options": ["全面实现国家治理体系和治理能力现代化", "全面建设社会主义现代化强国", "全面建设社会主义现代化国家", "全面建成现代化经济体系"], "answer": "C", "explain": "“四个全面”战略布局的第一个“全面”随发展阶段升级：全面建成小康社会（2020 年前）→ 全面建设社会主义现代化国家。注意是“现代化国家”而不是“现代化强国”，强国是本世纪中叶的目标。", "src": "资料原题"}, {"k": "s22", "stem": "当前，我国发展还面临一系列突出矛盾和挑战，前进道路上还有不少困难和问题。解决中国现实问题的根本途径是（）", "options": ["全面建成小康社会", "全面依法治国", "全面深化改革", "全面从严治党"], "answer": "C", "explain": "全面深化改革是解决中国现实问题的根本途径——发展中的矛盾只能用改革的办法解决。全面建成小康社会是阶段性目标，依法治国和从严治党是“四个全面”的其他方面，不能替代“根本途径”。", "src": "资料原题"}, {"k": "s23", "stem": "中共十八大以来，人民军队重振政治纲纪、重塑组织形态、重整斗争格局、重构建设布局、重树作风形象，在中国特色强军之路上迈出了坚定步伐，强军事业取得了历史性成就，发生了历史性变革。中国特色社会主义的本质特征、党和国家的重要政治优势是（）", "options": ["建设人民军队", "改革强军", "思想政治工作", "党对军队的绝对领导"], "answer": "D", "explain": "党对军队的绝对领导是中国特色社会主义的本质特征，是党和国家的重要政治优势。改革强军是路径，政治工作是优势的重要体现，建设人民军队是手段，都不是“本质特征”的表述。", "src": "资料原题"}, {"k": "s24", "stem": "习近平指出:“中华民族实现伟大复兴，中国人民实现更加美好生活，必须加快把人民军队建设成为世界一流军队。”这是实现中华民族伟大复兴中国梦在国防和军队建设领域的具体化，进一步明确了国防和军队建设的目标引领，体现了新时代对强军的战略要求。有效履行我军根本职能的内在要求的唯一的根本的标准是（）", "options": ["政治建军", "战斗力", "依法治军、从严治军", "改革"], "answer": "B", "explain": "战斗力是我军唯一的根本的标准——一切建设和工作都要向能打仗、打胜仗聚焦。政治建军是根本原则，依法治军是强军之基，改革是动力，都不能替代战斗力的标准地位。", "src": "资料原题"}, {"k": "s25", "stem": "统筹发展和安全，增强忧患意识，做到居安思危，是我们党治国理政的一个重大原则。必须坚持国家利益至上，以人民安全为宗旨来做好国家安全工作，其根本要求:统筹外部安全和内部安全、国土安全和国民安全、传统安全和非传统安全、自身安全和共同安全，完善国家安全制度体系，加强国家安全能力建设，坚决维护国家主权、安全、发展利益。为此，必须以（）", "options": ["政治安全为根本", "国土安全为根本", "自身安全为根本", "国家安全能力建设为根本"], "answer": "A", "explain": "总体国家安全观的总要求是以人民安全为宗旨、以政治安全为根本、以经济安全为基础、以军事科技文化社会安全为保障、以促进国际安全为依托。问“以什么为根本”，选政治安全。", "src": "资料原题"}, {"k": "s26", "stem": "党在新时代的强军目标是建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队。这一目标的核心是（）", "options": ["听党指挥", "能打胜仗", "作风优良", "把人民军队建设成为世界一流军队"], "answer": "B", "explain": "强军目标十二个字各有定位：听党指挥是灵魂（决定政治方向），能打胜仗是核心（反映军队根本职能），作风优良是保证。题目问“核心”，选能打胜仗。", "src": "资料原题"}, {"k": "s27", "stem": "党的十九大报告中指出，坚持和平发展道路，推动构建人类命运共同体。人类命运共同体，不同于以往的地缘政治理念与全球治理方案，充分体现了当代中国与世界互动过程中的博大胸襟、责任担当与人文关怀，是对传统地缘政治思想与理论的超越，为解决全球与地区发展及国际关系发展中所面临的问题提供了新的思路。构建人类命运共同体思想的核心是（）", "options": ["建设持久和平、普遍安全、共同繁荣、开放包容、清洁美丽的世界", "建设相互尊重、公平正义、合作共赢的关系", "坚持环境友好，推动经济、社会、环境协调发展，实现人与自然、人与社会和谐", "合作安全、集体安全、共同安全的新路，着力实现共同、综合、合作、可持续的安全"], "answer": "A", "explain": "构建人类命运共同体思想的核心，就是建设持久和平、普遍安全、共同繁荣、开放包容、清洁美丽的世界。后三项分别只讲了新型国际关系、生态维度、安全维度，都不能概括“核心”。", "src": "资料原题"}, {"k": "s28", "stem": "中国特色社会主义道路是实现社会主义现代化、创造人民美好生活的必由之路，中国特色社会主义理论体系是指导党和人民实现中华民族伟大复兴的正确理论，中国特色社会主义制度是当代中国发展进步的根本制度保障，中国特色社会主义文化是激励全党全国各族人民奋勇前进的强大精神力量。既是改革开放以来党的全部理论和实践的主题，也是党和人民历尽千辛万苦、付出巨大代价取得的根本成就的是（）", "options": ["改革开放", "中国特色社会主义", "社会主义市场经济", "实现中华民族伟大复兴"], "answer": "B", "explain": "改革开放以来党的全部理论和实践的主题是中国特色社会主义——我们干的一切归根到底都是坚持和发展中国特色社会主义。改革开放是路径，市场经济是手段，民族复兴是目标。", "src": "资料原题"}, {"k": "s29", "stem": "中国特色社会主义制度是当代中国发展进步的根本制度保障，具有鲜明的中国特色，拥有明显的制度优势。充分发挥中国特色社会主义制度优势的根本保障是（）", "options": ["党的自身优势", "党的领导", "社会治理方式", "总体国家安全观"], "answer": "B", "explain": "中国特色社会主义制度优势要充分发挥，根本保障是党的领导——制度优势不会自动变现，要靠党的集中统一领导去组织、推动、落实。党的自身优势是前提，社会治理方式是具体手段。", "src": "资料原题"}, {"k": "ns1", "stem": "中国共产党领导是中国特色社会主义最本质的特征。这一判断的根本依据是（）", "options": ["党的领导直接关系中国特色社会主义的性质、方向和命运", "党的领导是我国根本政治制度的核心内容", "党的领导是社会主义民主政治的根本保证", "党的领导是全面依法治国的总抓手"], "answer": "A", "explain": "“最本质的特征”讲的是党的领导与中国特色社会主义之间的内在规定性：党始终是中国特色社会主义事业的坚强领导核心，党的领导直接关系其性质、方向和命运。B 项把党的领导窄化为“根本政治制度的核心”，C 项只覆盖民主政治领域，D 项把“总抓手”用错（依法治国总抓手是法治体系建设）。", "src": "自编题"}, {"k": "ns2", "stem": "“五个必由之路”中，实现中华民族伟大复兴的必由之路是（）", "options": ["坚持党的全面领导", "中国特色社会主义", "团结奋斗", "贯彻新发展理念"], "answer": "B", "explain": "五个必由之路各有指向：党的全面领导是坚持和发展中国特色社会主义的必由之路，中国特色社会主义是实现民族复兴的必由之路，团结奋斗是创造历史伟业的必由之路，新发展理念是发展壮大的必由之路，全面从严治党是永葆生机活力的必由之路。问“实现民族复兴”，对应中国特色社会主义。", "src": "自编题"}, {"k": "ns3", "stem": "全面建成小康社会之后，我们乘势而上开启全面建设社会主义现代化国家新征程，这标志着我国进入了一个新发展阶段。对新发展阶段的准确定位是（）", "options": ["社会主义初级阶段之后的新阶段，初级阶段已经结束", "社会主义初级阶段中的一个阶段，是经过几十年积累、站到新的起点上的一个阶段", "跨越社会主义初级阶段、直接进入发达阶段的阶段", "与社会主义初级阶段并列的独立社会形态"], "answer": "B", "explain": "新发展阶段不是初级阶段之外的“另一个阶段”，而是初级阶段内部的一个阶段。社会主义初级阶段本身就是一个长期的历史过程，需要划分为不同阶段；把它说成“之后”“跨越”“并列”，都在否定初级阶段这个最大国情。", "src": "自编题"}, {"k": "ns4", "stem": "新时代我国经济发展的基本特征，是由高速增长阶段转向（）", "options": ["中高速增长阶段", "高质量发展阶段", "集约型增长阶段", "创新驱动阶段"], "answer": "B", "explain": "党的十九大概括新时代经济发展的基本特征是“由高速增长阶段转向高质量发展阶段”。中高速增长描述的是速度区间，集约型增长、创新驱动描述的是增长方式与动力，都不能作为“基本特征”的完整表述。", "src": "自编题"}, {"k": "ns5", "stem": "推进供给侧结构性改革，要在“巩固、增强、提升、畅通”八个字上下功夫。其中“提升”指的是（）", "options": ["巩固“三去一降一补”成果", "增强微观主体活力", "提升产业链水平", "畅通国民经济循环"], "answer": "C", "explain": "八个字与四项任务一一对应：巩固——巩固“三去一降一补”成果；增强——增强微观主体活力；提升——提升产业链水平；畅通——畅通国民经济循环。题目问“提升”，只能对应产业链水平。", "src": "自编题"}, {"k": "ns6", "stem": "中国特色社会主义法治之魂是（）", "options": ["坚持人民主体地位", "坚持党的领导", "坚持法律面前人人平等", "坚持依法治国和以德治国相结合"], "answer": "B", "explain": "党的领导是中国特色社会主义法治之魂——它决定了法治的方向和性质。人民主体地位是法治的出发点和落脚点，法律面前人人平等是法治的基本原则，德法结合是法治道路的特征之一，都不能称为“魂”。", "src": "自编题"}, {"k": "ns7", "stem": "全面依法治国的总目标是（）", "options": ["建设中国特色社会主义法治体系、建设社会主义法治国家", "完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化", "形成完备的法律规范体系、高效的法治实施体系", "实现科学立法、严格执法、公正司法、全民守法"], "answer": "A", "explain": "全面依法治国总目标是“建设中国特色社会主义法治体系、建设社会主义法治国家”。B 项是全面深化改革的总目标，C 项只是法治体系的组成部分，D 项是法治工作的基本要求（十六字方针）。", "src": "自编题"}, {"k": "ns8", "stem": "全过程人民民主是全链条、全方位、全覆盖的民主。这一特点集中体现为（）", "options": ["民主只覆盖选举环节，选举之后就进入“休眠期”", "民主贯穿选举、协商、决策、管理、监督各环节，覆盖国家政治生活和社会生活各方面", "民主只在基层实行，国家层面实行集中", "民主只保障多数人的利益，不必照顾少数人"], "answer": "B", "explain": "“全过程”的要害在于不止于选举：民主形式包括选举、协商、决策、管理、监督五个方面，覆盖国家政治生活和社会生活各领域各层级。A 项正是“投票时被唤醒、投票后就休眠”的弊端，是全过程民主要解决的问题。", "src": "自编题"}, {"k": "ns9", "stem": "我国社会主义民主政治的本质和核心是（）", "options": ["党的领导", "人民当家作主", "依法治国", "协商民主"], "answer": "B", "explain": "人民当家作主是社会主义民主政治的本质和核心。党的领导是根本保证，依法治国是基本方式，协商民主是重要形式和独特优势——三者定位不同，不能与“本质和核心”互换。", "src": "自编题"}, {"k": "ns10", "stem": "新中国第一部宪法诞生于（）", "options": ["1949 年 9 月", "1954 年 9 月", "1978 年 3 月", "1982 年 12 月"], "answer": "B", "explain": "1954 年 9 月 20 日，第一届全国人民代表大会第一次会议通过《中华人民共和国宪法》，这是新中国第一部宪法。1949 年 9 月是通过《共同纲领》（起临时宪法作用），1982 年宪法是现行宪法。", "src": "自编题"}, {"k": "ns11", "stem": "文化自信是（）的自信，是一个国家、一个民族发展中更基本、更深沉、更持久的力量。", "options": ["更基础、更广泛、更深厚", "更根本、更持久、更深厚", "更基础、更持久、更广泛", "更广泛、更深厚、更持久"], "answer": "A", "explain": "原文两句要分清：文化自信是“更基础、更广泛、更深厚的自信”；文化是“更基本、更深沉、更持久的力量”。题干前半句问“自信”的定语，选“更基础、更广泛、更深厚”。", "src": "自编题"}, {"k": "ns12", "stem": "对待中华优秀传统文化，要推动其（）", "options": ["创造性转化、创新性发展", "继承性发展、创新性转化", "批判性继承、整体性复兴", "全面恢复、原样照搬"], "answer": "A", "explain": "正确表述是“推动中华优秀传统文化创造性转化、创新性发展”。B 项把两个词颠倒拼装，C、D 项“整体性复兴”“原样照搬”是复古主义，与“转化发展”的立场相反。", "src": "自编题"}, {"k": "ns13", "stem": "意识形态工作极端重要，因为它（）", "options": ["关系旗帜、关系道路、关系国家政治安全", "关系经济增长速度、关系外贸规模、关系外汇储备", "关系教育普及率、关系科技进步、关系城镇化水平", "关系军队规模、关系装备水平、关系后勤保障"], "answer": "A", "explain": "意识形态关乎旗帜、关乎道路、关乎国家政治安全——它决定的是方向和性质问题，而不是具体的发展指标。其余选项都是可量化的业务指标，与“极端重要”的政治定性不在同一层次。", "src": "自编题"}, {"k": "ns14", "stem": "我国现代化是人口规模巨大的现代化，十四亿多人口整体迈进现代化社会，规模超过现有发达国家人口总和。这一独特国情决定了我国现代化（）", "options": ["可以照搬西方先发国家的现代化模式", "必须走一条从国情出发、具有中国特色的现代化道路", "应当放慢推进速度、先解决人口问题再谈现代化", "应当优先实现城镇化、以城镇化带动一切"], "answer": "B", "explain": "人口规模巨大既是优势也是约束，决定了我们没有现成模式可抄，必须走自己的路。A 项照搬论忽视了国情差异，C 项把发展与人口问题对立，D 项把手段当成了统领。", "src": "自编题"}, {"k": "ns15", "stem": "民生是最大的政治。（）是最大的民生工程、民心工程、根基工程。", "options": ["教育", "就业", "社会保障", "住房保障"], "answer": "B", "explain": "就业是最大的民生工程、民心工程、根基工程，是经济的“晴雨表”、社会的“稳定器”。教育、社保、住房都是民生重要领域，但“最大”的定位专指就业。", "src": "自编题"}, {"k": "ns16", "stem": "人与自然是生命共同体。生态文明建设是关系中华民族永续发展的（）", "options": ["根本大计", "重要基础", "基本国策", "战略选择"], "answer": "A", "explain": "生态文明建设是关系中华民族永续发展的根本大计。对外开放、节约资源、保护环境等才是“基本国策”的表述对象，“战略选择”过于宽泛，都不如“根本大计”准确。", "src": "自编题"}, {"k": "ns17", "stem": "党对军队的绝对领导是人民军队的（）", "options": ["建军之本、强军之魂", "强军之基", "唯一根本的标准", "中心任务"], "answer": "A", "explain": "党对军队的绝对领导是人民军队的建军之本、强军之魂。依法治军从严治军是强军之基，战斗力是唯一的根本的标准，备战打仗是中心任务——四个定位不能互换。", "src": "自编题"}, {"k": "ns18", "stem": "总体国家安全观强调以（）为基础。", "options": ["政治安全", "经济安全", "军事安全", "社会安全"], "answer": "B", "explain": "总体国家安全观的定位链是以人民安全为宗旨、以政治安全为根本、以经济安全为基础、以军事科技文化社会安全为保障。经济安全是基础，政治安全是根本，两者最易混。", "src": "自编题"}, {"k": "ns19", "stem": "“一国两制”的根和本在于（）", "options": ["“两制”", "“一国”", "特区高度自治", "中央全面管治权"], "answer": "B", "explain": "“一国”是根、是本，“两制”从属和派生于“一国”并统一于“一国”之内。特区高度自治与中央全面管治权是治权配置的两个方面，都不能称为“根和本”。", "src": "自编题"}, {"k": "ns20", "stem": "新型国际关系秉持相互尊重、公平正义、合作共赢的原则，其“新”在（）", "options": ["相互尊重", "公平正义", "合作共赢", "结伴不结盟"], "answer": "C", "explain": "新型国际关系的“新”集中体现在合作共赢——它超越了零和博弈的旧逻辑。相互尊重是前提，公平正义是价值取向，结伴不结盟是外交实践的特征，都不是“新”的核心指向。", "src": "自编题"}, {"k": "ns21", "stem": "全面从严治党的基础在（）", "options": ["全面", "严", "治", "党的领导"], "answer": "A", "explain": "全面从严治党的定位是：核心是加强党的领导，基础在全面，关键在严，要害在治。问“基础”选“全面”——管党治党要覆盖党的建设各个领域、各个方面、各个部门。", "src": "自编题"}], "multi": [{"k": "m1", "stem": "实现中华民族伟大复兴是中华民族近代以来最伟大的梦想。这个梦想，凝聚了几代中国人的夙愿，体现了中华民族和中国人民的整体利益，是每一个中华儿女的共同期盼。中国梦的本质是（）", "options": ["国家富强", "民族振兴", "人民幸福", "社会和谐"], "answer": "ABC", "explain": "中国梦的本质是国家富强、民族振兴、人民幸福这三项。“社会和谐”是社会主义现代化国家的特征之一，不在中国梦本质的表述里，所以不选。", "src": "资料原题"}, {"k": "m2", "stem": "2012年11月29日，习近平总书记率中央政治局常委和中央书记处的同志来到国家博物馆在参观《复兴之路》展览时，他深情指出:“现在，大家都在讨论中国梦，我以为，实现中华民族伟大复兴，就是中华民族近代以来最伟大的梦想。”关于中国梦的理解正确的是（）", "options": ["中国梦是中华民族团结奋斗的最大公约数", "中国梦归根到底是人民的梦", "中国梦是国家的梦、民族的梦，也是每一个中国人的梦", "中国梦与世界各国人民的美好梦想相通"], "answer": "ABCD", "explain": "四个选项都是关于中国梦的正确理解：中国梦是最大公约数、归根到底是人民的梦、是国家的梦民族的梦也是每个中国人的梦、与世界各国人民的美好梦想相通。", "src": "资料原题"}, {"k": "m3", "stem": "实现中华民族伟大复兴的中国梦是亿万中国人民的共同奋斗目标。要实现中国梦必须（）", "options": ["走中国道路，这就是中国特色社会主义道路", "发扬中华文化，这就是中国传统文化", "弘扬中国精神，这就是以爱国主义为核心的民族精神和以改革创新为核心的时代精神", "凝聚中国力量，这就是全国各族人民大团结的力量"], "answer": "ACD", "explain": "实现中国梦必须走中国道路、弘扬中国精神、凝聚中国力量。B 项把中国精神说成“发扬中华文化，这就是中国传统文化”，既偷换了“中国精神”的概念，又把中国精神窄化为传统文化，表述错误。", "src": "资料原题"}, {"k": "m4", "stem": "中华民族伟大复兴的中国梦一经提出，就产生了强大的号召力和感染力。中国梦的本质是国家富强、民族振兴、人民幸福。其中，人民幸福是（）", "options": ["国家富强、民族振兴的基础", "国家富强、民族振兴的题中之义和必然要求", "国家富强、民族振兴的根本出发点和落脚点", "国家富强、民族振兴的保障"], "answer": "BC", "explain": "人民幸福是国家富强、民族振兴的题中之义和必然要求，也是它们的根本出发点和落脚点。它不是“基础”（基础是发展），也不是“保障”（保障是制度与安全），故只选两项。", "src": "资料原题"}, {"k": "m5", "stem": "面对深刻变化的国内外环境，以习近平同志为核心的党中央提出要“加快形成以国内大循环为主体、国内国际双循环相互促进的新发展格局”，这对加快推动中国经济高质量发展，促进高水平开放，实现从站起来、富起来到强起来的伟大飞跃具有十分重大的战略和现实意义。提出“新发展格局”，是基于（）", "options": ["世界正经历百年未有之大变局", "重塑我国国际合作和竞争新优势", "我国发展阶段、环境和条件的变化", "新一轮科技革命和产业变革蓬勃兴起"], "answer": "ABC", "explain": "提出新发展格局，是基于世界正经历百年未有之大变局、我国发展阶段环境和条件的变化、重塑我国国际合作和竞争新优势。新一轮科技革命和产业变革是背景性因素，不属于题干所问的“基于”之列。", "src": "资料原题"}, {"k": "m6", "stem": "我国宪法规定:“中华人民共和国的一切权力属于人民。人民依照法律规定，通过各种途径和形式，管理国家事务，管理经济和文化事业，管理社会事务。”“一切”和“各种”两个词，就表明了我国社会主义民主的“全过程”属性。我国全过程人民民主实现了（）", "options": ["过程民主和成果民主相统一", "程序民主和实质民主相统一", "直接民主和间接民主相统一", "人民民主和国家意志相统一"], "answer": "ABCD", "explain": "全过程人民民主实现了过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志相统一，四项全对，这正是“全过程”的完整含义。", "src": "资料原题"}, {"k": "m7", "stem": "习近平总书记指出:“从历史的长镜头来看，中国发展是属于全人类进步的伟大事业。中国将张开双臂，为各国提供更多市场机遇、投资机遇、增长机遇，实现共同发展。”中国扩大开放的举措，是根据中国改革发展客观需要作出的自主选择，这有利于（）", "options": ["推动经济高质量发展", "满足人民对美好生活的向往", "世界和平、稳定、发展", "解决环境污染问题"], "answer": "ABC", "explain": "扩大开放有利于推动经济高质量发展、满足人民对美好生活的向往、促进世界和平稳定发展。D 项“解决环境污染问题”与扩大开放没有必然因果，属于拼凑项。", "src": "资料原题"}, {"k": "m8", "stem": "习近平同志指出:“深化经济体制改革，核心是处理好政府和市场关系，使市场在资源配置中起决定性作用和更好发挥政府作用。这就要讲辩证法、两点论，'看不见的手’和'看得见的手’都要用好。”要用好“看不见的手”和“看得见的手”，就要做到（）", "options": ["加强政府对资源的直接配置，稳定市场秩序", "保持宏观经济稳定，加强和优化公共服务", "坚持使市场在资源配置中起决定性作用", "推动可持续发展，促进共同富裕，弥补市场失灵"], "answer": "BCD", "explain": "用好“看不见的手”和“看得见的手”，要求保持宏观经济稳定、加强和优化公共服务、坚持市场在资源配置中起决定性作用、推动可持续发展促进共同富裕弥补市场失灵。A 项“加强政府对资源的直接配置”恰恰违背市场决定作用，是错误表述。", "src": "资料原题"}, {"k": "m9", "stem": "我国现代化既有各国现代化的共同特征，更有基于国情的中国特色，是中国式现代化。我国现代化是人口规模巨大的现代化，是（）", "options": ["全体人民共同富裕的现代化", "物质文明和精神文明相协调的现代化", "人与自然和谐共生的现代化", "走和平发展道路的现代化"], "answer": "ABCD", "explain": "中国式现代化是人口规模巨大的现代化，也是全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路的现代化，四项全对。", "src": "资料原题"}, {"k": "m10", "stem": "文化是一个国家、一个民族的灵魂。文化兴国运兴，文化强国运强。没有高度的文化自信，没有文化的繁荣兴盛，就没有中华民族的伟大复兴。要坚持中国特色社会主义文化发展道路，激发全民族文化创新创造活力，建设社会主义文化强国。建设社会主义文化强国的措施有（）", "options": ["坚持对外开放与国际合作", "大力发展文化事业和文化产业", "培养高度的文化自信", "提高国家文化软实力"], "answer": "BCD", "explain": "建设社会主义文化强国要培养高度的文化自信、大力发展文化事业和文化产业、提高国家文化软实力。A 项“坚持对外开放与国际合作”是文化发展的外部条件，不是建设文化强国的直接措施。", "src": "资料原题"}, {"k": "m11", "stem": "建设中国特色社会主义文化，必须建设具有强大凝聚力、引领力的社会主义意识形态，使全体人民在理想信念、价值理念、道德观念上紧紧团结在一起，巩固马克思主义在意识形态领域的指导地位，牢牢掌握意识形态工作领导权。为此，我们要（）", "options": ["旗帜鲜明地坚持马克思主义指导地位", "加快构建中国特色哲学社会科学", "坚持正确的舆论导向", "建设好网络空间"], "answer": "ABCD", "explain": "掌握意识形态工作领导权，要旗帜鲜明坚持马克思主义指导地位、加快构建中国特色哲学社会科学、坚持正确舆论导向、建设好网络空间，四项全对。", "src": "资料原题"}, {"k": "m12", "stem": "2020年7月21日，习近平总书记在企业家座谈会上指出，在当前保护主义上升、世界经济低迷、全球市场萎缩的外部环境下，我们必须集中力量办好自己的事，充分发挥国内超大规模市场优势，逐步形成以国内大循环为主体、国内国际双循环相互促进的新发展格局。据海关总署发布的数据，前三季度中国外贸进出口总值23.12万亿元，同比增长0.7%，累计增速年内首次实现正增长。其中三季度进出口总值、出口总值、进口总值均创下季度历史新高。这表明（）", "options": ["新发展格局绝不是关起门来封闭运行", "对外开放是我国经济持续健康发展的重要动力", "我国经济发展仍然依赖干国际环境", "要更好利用国际国内两个市场、两种资源"], "answer": "ABD", "explain": "数据说明新发展格局不是关门封闭运行、对外开放是经济持续健康发展的重要动力、要更好利用两个市场两种资源。C 项“我国经济发展仍然依赖于国际环境”把“利用”说成“依赖”，且与“以国内大循环为主体”相悖。", "src": "资料原题"}, {"k": "m13", "stem": "1945年，面对黄炎培提出的“历史周期率”之问，毛泽东回答:“我们已经找到新路，我们能跳出这周期率。这条新路，就是民主。”习近平2021年10月在中央人大工作会议上发表讲话指出，人民代表大会制度有效保证国家治理跳出治乱兴衰的历史周期率。人民代表大会制度有效保证了国家治理跳出治乱兴衰的历史周期率，因为人民代表大会制度（）", "options": ["坚持国家一切权力属于人民", "最大限度保障人民当家作主", "把党的领导、人民当家作主、依法治国有机结合起来", "保证全体人民直接参加国家管理"], "answer": "ABC", "explain": "人民代表大会制度能跳出历史周期率，因为它坚持国家一切权力属于人民、最大限度保障人民当家作主、把党的领导人民当家作主依法治国有机结合。D 项“全体人民直接参加国家管理”错误——我国以间接（代议）民主为主，直接民主只存在于基层等特定范围。", "src": "资料原题"}, {"k": "m14", "stem": "习近平指出:“中国将采取一系列重大改革开放举措，加强制度性、结构性安排，促进更高水平对外开放。”坚定不移地扩大对外开放，就要（）", "options": ["继续积极推进“一带一路”框架下的国际交流合作", "坚持更加公正合理的国际经济新秩序", "提高我国在全球经济治理中的制度性话语权，构建广泛的利益共同体", "坚持开放经济，以“引进来”为主、“走出去”为辅"], "answer": "ABC", "explain": "扩大对外开放要继续推进“一带一路”框架下的国际交流合作、推动建立更加公正合理的国际经济新秩序、提高我国在全球经济治理中的制度性话语权。D 项说“以引进来为主、走出去为辅”，与“引进来和走出去并重”的正确方针相悖。", "src": "资料原题"}, {"k": "m15", "stem": "中山先生说：“中国是一个统一的国家，这一点已牢牢地印在我国的历史意识之中，正是这种意识才使我们能作为一个国家而被保存下来。”他强调：“‘统一’是中国全体国民的希望。能够统一，全国人民便享福;不能统一，便要受害。”实现祖国完全统一是（）", "options": ["中华民族根本利益所在", "全体中华儿女的共同愿望和神圣职责", "不可阻挡的历史潮流", "推动两岸关系和平发展的着眼点和落脚点"], "answer": "ABCD", "explain": "实现祖国完全统一是中华民族根本利益所在，是全体中华儿女的共同愿望和神圣职责，是不可阻挡的历史潮流，也是推动两岸关系和平发展的着眼点和落脚点，四项全对。", "src": "资料原题"}, {"k": "m16", "stem": "强国必须强军。历史有力证明，落后就要挨打。没有国防和军队的现代化，就不会有国家的现代化，就不会有中华民族的伟大复兴。中共十九大对全面推进国防和军队现代化作出新的战略安排，包括（）", "options": ["到2020年，国防和军队建设要基本实现机械化，信息化建设取得重大进展，战略能力有大的提升", "到2030年，构建中国特色现代军事力量体系", "到21世纪中叶，把人民军队全面建成世界一流军队", "到2035年，基本实现国防和军队现代化"], "answer": "ACD", "explain": "十九大对国防和军队现代化作出“三步走”安排：2020 年基本实现机械化、信息化建设取得重大进展；2035 年基本实现国防和军队现代化；本世纪中叶全面建成世界一流军队。B 项“2030 年构建现代军事力量体系”年份错误。", "src": "资料原题"}, {"k": "m17", "stem": "台湾问题因民族弱乱而产生，必将随着民族复兴而解决。这是中华民族历史演进大势所决定的，更是全体中华儿女的共同意志，台湾问题的真正现状和一个中国的核心内容是（）", "options": ["世界上只有一个中国", "台湾是中国的一部分", "中华人民共和国政府是代表中国的唯一合法政府", "和平方式是实现祖国统一的唯一途径"], "answer": "ABC", "explain": "一个中国的核心内容是世界上只有一个中国、台湾是中国的一部分、中华人民共和国政府是代表中国的唯一合法政府。D 项“和平方式是唯一途径”错误——我们坚持和平统一方针，但不承诺放弃使用武力。", "src": "资料原题"}, {"k": "m18", "stem": "中国共产党诞生于国家内忧外患、民族危难之时，对国家安全的重要性有着刻骨铭心的认识。党的十八大以来，以习近平同志为核心的党中央创新国家安全理念，统揽国家安全全局，创造性提出总体国家安全观。提出总体国家安全观是因为（）", "options": ["国家安全是安邦定国的重要基石，是人民安居乐业的保证", "统筹发展和安全是我们党治国理政的一个重大原则", "新时代我国面临复杂多变的安全和发展环境", "安全是发展的引领，发展是安全的核心"], "answer": "ABC", "explain": "提出总体国家安全观，因为国家安全是安邦定国的重要基石、统筹发展和安全是党治国理政的重大原则、新时代面临复杂多变的安全和发展环境。D 项把关系说反了——正确表述是“发展是安全的基础，安全是发展的条件”。", "src": "资料原题"}, {"k": "m19", "stem": "实现中华民族伟大复兴，关键在党。要坚定走中国道路，把14亿人口凝聚成中国力量，焕发出中国精神，实现“两个一百年”的奋斗目标，我们国家和民族必须有一个坚强的领导核心，这个领导核心就是中国共产党。中国共产党是最高政治领导力量的原因在于（）", "options": ["这是马克思主义政党的基本要求", "这是对党领导革命、建设和改革历史经验的深刻总结", "这是推进伟大事业的根本保证", "这是由经济全球化的国际环境决定的"], "answer": "ABC", "explain": "中国共产党是最高政治领导力量，因为这是马克思主义政党的基本要求、是对党领导革命建设改革历史经验的深刻总结、是推进伟大事业的根本保证。D 项“由经济全球化的国际环境决定”是错误归因——党的领导地位由中国近现代历史发展和党的性质宗旨决定。", "src": "资料原题"}, {"k": "nm1", "stem": "习近平新时代中国特色社会主义思想是（）", "options": ["当代中国马克思主义、二十一世纪马克思主义", "中华文化和中国精神的时代精华", "马克思主义中国化时代化的最新成果", "全党全国人民为实现中华民族伟大复兴而奋斗的行动指南"], "answer": "ABCD", "explain": "四项都是党的文献对这一思想的完整定位：它既是马克思主义在当代的发展形态，也是中华文化与中国精神的时代结晶，是马克思主义中国化时代化的最新成果，是必须长期坚持的指导思想。", "src": "自编题"}, {"k": "nm2", "stem": "“两个确立”的具体内容是（）", "options": ["确立习近平同志党中央的核心、全党的核心地位", "确立习近平新时代中国特色社会主义思想的指导地位", "确立中国特色社会主义制度的根本地位", "确立以人民为中心的发展思想的基础地位"], "answer": "AB", "explain": "“两个确立”是十九届六中全会《决议》的表述：确立核心地位、确立指导地位。C、D 两项把制度地位、发展思想塞进“两个确立”，属概念替换。", "src": "自编题"}, {"k": "nm3", "stem": "实现中华民族伟大复兴的中国梦，必须（）", "options": ["走中国道路", "弘扬中国精神", "凝聚中国力量", "照搬别国经验"], "answer": "ABC", "explain": "实现中国梦的“三个必须”是走中国道路、弘扬中国精神、凝聚中国力量。D 项照搬别国经验与“走自己的路”根本对立。", "src": "自编题"}, {"k": "nm4", "stem": "“四个自信”包括（）", "options": ["道路自信", "理论自信", "制度自信", "文化自信"], "answer": "ABCD", "explain": "四个自信是道路、理论、制度、文化四个方面的自信，四者统一于中国特色社会主义伟大实践，缺一不可。", "src": "自编题"}, {"k": "nm5", "stem": "新发展理念包括（）", "options": ["创新", "协调", "绿色", "开放"], "answer": "ABCD", "explain": "新发展理念是创新、协调、绿色、开放、共享，题干只列了前四项，但四项都属于新发展理念的组成部分，故选全。", "src": "自编题"}, {"k": "nm6", "stem": "我国社会主义基本经济制度包括（）", "options": ["公有制为主体、多种所有制经济共同发展", "按劳分配为主体、多种分配方式并存", "社会主义市场经济体制", "单一公有制和计划经济体制"], "answer": "ABC", "explain": "十九届四中全会把基本经济制度扩展为三项：所有制、分配制度、社会主义市场经济体制。D 项是改革前的旧体制，正是要被取代的对象。", "src": "自编题"}, {"k": "nm7", "stem": "全面深化改革必须（）", "options": ["坚持党的领导，把准改革方向", "坚持以人民为中心，让改革成果更多更公平惠及全体人民", "坚持系统观念，增强改革系统性整体性协同性", "脱离国情照搬西方制度模式"], "answer": "ABC", "explain": "改革的政治保证是党的领导，价值取向是以人民为中心，方法论是系统观念。D 项照搬西方模式违背“不走改旗易帜的邪路”这一底线。", "src": "自编题"}, {"k": "nm8", "stem": "全过程人民民主的特点可以概括为（）", "options": ["全链条", "全方位", "全覆盖", "最广泛、最真实、最管用"], "answer": "ABCD", "explain": "“全链条、全方位、全覆盖”讲的是民主的覆盖面与环节，“最广泛、最真实、最管用”讲的是民主的质量与效能，两组表述共同构成全过程人民民主的特点。", "src": "自编题"}, {"k": "nm9", "stem": "中国特色社会主义法治体系包括（）", "options": ["完备的法律规范体系", "高效的法治实施体系", "严密的法治监督体系", "有力的法治保障体系"], "answer": "ABCD", "explain": "法治体系由五大体系构成：法律规范、法治实施、法治监督、法治保障、党内法规。题干列出的前四项都属其中，故选全。", "src": "自编题"}, {"k": "nm10", "stem": "社会主义核心价值观在国家、社会、个人三个层面的内容分别是（）", "options": ["富强、民主、文明、和谐", "自由、平等、公正、法治", "爱国、敬业、诚信、友善", "和平、发展、公平、正义"], "answer": "ABC", "explain": "核心价值观三个层面：国家层面富强民主文明和谐，社会层面自由平等公正法治，个人层面爱国敬业诚信友善。D 项“和平、发展、公平、正义”是全人类共同价值的内容，不是社会主义核心价值观。", "src": "自编题"}, {"k": "nm11", "stem": "建设社会主义文化强国，要（）", "options": ["培养高度的文化自信", "大力发展文化事业和文化产业", "提高国家文化软实力", "增强国际传播能力、讲好中国故事"], "answer": "ABCD", "explain": "文化强国建设是系统工程：自信是前提，事业产业是载体，软实力是标志，国际传播是 outward 维度，四项都在其列。", "src": "自编题"}, {"k": "nm12", "stem": "保障和改善民生要坚持（）", "options": ["尽力而为", "量力而行", "坚守底线、突出重点", "完善制度、引导预期"], "answer": "ABCD", "explain": "民生工作的重要原则是既尽力而为又量力而行，同时要坚守底线、突出重点、完善制度、引导预期——既要回应群众期盼，又不能脱离发展阶段开空头支票。", "src": "自编题"}, {"k": "nm13", "stem": "生态文明建设要坚持的方针是（）", "options": ["节约优先", "保护优先", "自然恢复为主", "先污染后治理"], "answer": "ABC", "explain": "方针是节约优先、保护优先、自然恢复为主。D 项“先污染后治理”是西方工业化老路，正是我们要避免的。", "src": "自编题"}, {"k": "nm14", "stem": "“绿水青山就是金山银山”这一论断表明（）", "options": ["绿水青山既是自然财富、生态财富，又是社会财富、经济财富", "保护生态环境就是保护生产力，改善生态环境就是发展生产力", "生态优势可以转化为发展优势", "经济发展与生态保护不可兼得，只能二选一"], "answer": "ABC", "explain": "这一论断打破的是“保护与发展对立”的旧思维：生态本身就有价值，可以转化为经济价值。D 项恰恰是被这一论断否定的二元对立观点。", "src": "自编题"}, {"k": "nm15", "stem": "党在新时代的强军目标是（）", "options": ["听党指挥", "能打胜仗", "作风优良", "把人民军队建设成为世界一流军队"], "answer": "ABCD", "explain": "强军目标是建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队。“十二字”加“世界一流”共同构成完整表述。", "src": "自编题"}, {"k": "nm16", "stem": "现代战争呈现出的新特点包括（）", "options": ["制信息权成为战场争夺的核心", "一体化联合作战成为基本作战形式", "运用精锐力量实施精确作战", "人海战术仍是决定胜负的主要方式"], "answer": "ABC", "explain": "信息化战争的特点是信息主导、体系对抗、精确作战。D 项人海战术属于机械化战争甚至更早的形态，与“精兵制胜”的趋势相反。", "src": "自编题"}, {"k": "nm17", "stem": "总体国家安全观的基本内涵包括（）", "options": ["以人民安全为宗旨", "以政治安全为根本", "以经济安全为基础", "以军事、科技、文化、社会安全为保障"], "answer": "ABCD", "explain": "总体国家安全观是“五位一体”的安全架构：宗旨、根本、基础、保障、依托五个层次，题干列出的四项都在其中（第五项是以促进国际安全为依托）。", "src": "自编题"}, {"k": "nm18", "stem": "坚持总体国家安全观，要统筹（）", "options": ["发展和安全", "外部安全和内部安全", "国土安全和国民安全", "传统安全和非传统安全"], "answer": "ABCD", "explain": "总体国家安全观要求统筹发展和安全、外部与内部安全、国土与国民安全、传统与非传统安全、自身与共同安全，题干四项均在统筹之列。", "src": "自编题"}, {"k": "nm19", "stem": "“一国两制”方针（）", "options": ["是国家的一项基本国策", "“一国”是根、是本，“两制”从属和派生于“一国”", "中央依据宪法和基本法对特别行政区拥有全面管治权", "必须全面准确、坚定不移贯彻"], "answer": "ABCD", "explain": "四项都是“一国两制”的准确表述：基本国策定位、一国与两制的关系、中央全面管治权、贯彻要求，缺一不可。", "src": "自编题"}, {"k": "nm20", "stem": "推动两岸关系和平发展、推进祖国统一，必须（）", "options": ["坚持一个中国原则", "坚持“九二共识”", "坚决反对“台独”分裂行径", "深化两岸融合发展"], "answer": "ABCD", "explain": "一个中国原则是政治基础，“九二共识”体现一个中国原则并界定两岸关系根本性质，反“独”是底线，融合发展是路径，四者构成对台工作的完整框架。", "src": "自编题"}, {"k": "nm21", "stem": "构建人类命运共同体，要（）", "options": ["建设持久和平、普遍安全、共同繁荣、开放包容、清洁美丽的世界", "秉持相互尊重、公平正义、合作共赢的原则", "弘扬和平、发展、公平、正义、民主、自由的全人类共同价值", "以意识形态划线、组建排他性军事集团"], "answer": "ABC", "explain": "人类命运共同体的目标是“五个世界”，路径是新型国际关系，价值基础是全人类共同价值。D 项搞意识形态划线、排他性集团，正是这一理念要超越的冷战思维。", "src": "自编题"}, {"k": "nm22", "stem": "全人类共同价值包括（）", "options": ["和平、发展", "公平、正义", "民主、自由", "强权、霸权"], "answer": "ABC", "explain": "全人类共同价值是和平、发展、公平、正义、民主、自由六项。D 项强权、霸权是我们要反对的行径，不属于共同价值。", "src": "自编题"}, {"k": "nm23", "stem": "全面从严治党（）", "options": ["核心是加强党的领导", "基础在全面", "关键在严", "要害在治"], "answer": "ABCD", "explain": "四句话是全面从严治党的完整定位体系：核心、基础、关键、要害四个层次各不相同又相互支撑。", "src": "自编题"}, {"k": "nm24", "stem": "党的政治建设（）", "options": ["是党的根本性建设", "决定党的建设方向和效果", "在党的建设总体布局中摆在首位", "主要任务是发展党员、壮大队伍"], "answer": "ABC", "explain": "政治建设是根本性建设，决定方向和效果，因而摆在首位。D 项把组织建设的任务误置为政治建设的任务。", "src": "自编题"}, {"k": "nm25", "stem": "勇于自我革命（）", "options": ["是跳出历史周期率的第二个答案", "是我们党最鲜明的品格", "是我们党最大的优势", "意味着可以不要外部监督、不要群众监督"], "answer": "ABC", "explain": "自我革命是跳出历史周期率的第二个答案（第一个答案是民主），是最鲜明的品格和最大优势。D 项把自我革命理解为排斥外部监督，恰恰背离了自我革命的本意。", "src": "自编题"}, {"k": "nm26", "stem": "加强纪律建设是全面从严治党的治本之策，具体要（）", "options": ["把纪律挺在前面", "严明政治纪律和政治规矩", "运用监督执纪“四种形态”", "以罚代管、一罚了之"], "answer": "ABC", "explain": "纪律建设要求把纪律挺在前面、严明政治纪律和政治规矩、运用“四种形态”抓早抓小。D 项以罚代管是简单粗暴的做法，与“惩前毖后、治病救人”的方针相悖。", "src": "自编题"}, {"k": "nm27", "stem": "党的二十大报告提出“三个务必”，其内容是（）", "options": ["不忘初心、牢记使命", "谦虚谨慎、艰苦奋斗", "敢于斗争、善于斗争", "韬光养晦、搁置争议"], "answer": "ABC", "explain": "“三个务必”是全党必须牢记的要求：不忘初心牢记使命、谦虚谨慎艰苦奋斗、敢于斗争善于斗争。D 项是特定历史时期的对外策略表述，不属于“三个务必”。", "src": "自编题"}, {"k": "nm28", "stem": "中国式现代化是（）", "options": ["人口规模巨大的现代化", "全体人民共同富裕的现代化", "物质文明和精神文明相协调的现代化", "人与自然和谐共生、走和平发展道路的现代化"], "answer": "ABCD", "explain": "中国式现代化的五个特征是人口规模巨大、全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路，题干四项已涵盖全部。", "src": "自编题"}, {"k": "nm29", "stem": "新时代好青年要（）", "options": ["有理想", "敢担当", "能吃苦", "肯奋斗"], "answer": "ABCD", "explain": "“有理想、敢担当、能吃苦、肯奋斗”是新时代好青年的四个标准，四者层层递进，缺一不可。", "src": "自编题"}, {"k": "nm30", "stem": "教育、科技、人才在现代化建设中的地位是（）", "options": ["是全面建设社会主义现代化国家的基础性、战略性支撑", "教育是根本", "科技是关键", "人才是基础"], "answer": "ABCD", "explain": "二十大把教育科技人才作为基础性、战略性支撑一体部署，其内部关系是教育是根本、科技是关键、人才是基础，四项表述都正确。", "src": "自编题"}, {"k": "nm31", "stem": "中国特色社会主义事业“五位一体”总体布局包括（）", "options": ["经济建设", "政治建设", "文化建设", "社会建设和生态文明建设"], "answer": "ABCD", "explain": "“五位一体”是经济、政治、文化、社会、生态文明五个方面建设的统一，题干四项已涵盖全部五个方面。", "src": "自编题"}]};   // {single:[], multi:[]} 全题库（50 + 50 = 100 道，每题带唯一键 k）
+const LETTERS = ['A','B','C','D','E','F','G','H'];
+const POOL = { single: DATA_SET.single || [], multi: DATA_SET.multi || [] };
+const POOL_TOTAL = POOL.single.length + POOL.multi.length;
+const QMAP = new Map();                              // k -> 题目，给答题记录详情回查用
+POOL.single.concat(POOL.multi).forEach(q=>QMAP.set(q.k, q));
+/* 两套卷子：题量不同，满分都按 100 折算；各自的「已出现」进度分开记 */
+const MODES = {
+  big:   { name: '100 题卷', s: 50, m: 50, desc: '单选 50 道 + 多选 50 道，满分 100 分。题量大，一次就能把题库过一遍。' },
+  small: { name: '50 题卷',  s: 25, m: 25, desc: '单选 25 道 + 多选 25 道，满分 100 分。题量减半，适合快速过一遍。' }
+};
+const HKEY = 'xzquiz.history';      // 每次答题的记录
+const PKEY = 'xzquiz.progress';     // 每套卷的最好成绩
+const SKEY = m => 'xzquiz.seen.' + m;   // 每套卷自己「已出现」的题目键
+const TKEY = 'xzquiz.theme';            // 白天 / 夜间
+
+/* ---------- 主题：先读本机偏好，没有就跟随系统 ---------- */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  const b = document.getElementById('btnTheme');
+  if(b){
+    b.textContent = t === 'dark' ? '☀ 白天' : '☾ 夜间';
+    b.title = t === 'dark' ? '切换到白天' : '切换到夜间';
+  }
+}
+function initTheme(){
+  let t = null;
+  try{ t = localStorage.getItem(TKEY); }catch(e){}
+  if(t !== 'dark' && t !== 'light'){
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(t);
+}
+initTheme();
+
+/* 可变状态：选卷后才填 */
+let DATA = null;
+let items = [], answers = [], N_SINGLE = 0, N_MULTI = 0, TOTAL = 0;
+let submitted = false;
+let modeKey = '', freshCount = 0;
+
+/* ---------- 本地记录 ---------- */
+function loadHist(){
+  try{ return JSON.parse(localStorage.getItem(HKEY) || '[]'); }catch(e){ return []; }
+}
+function loadProg(){
+  try{ return JSON.parse(localStorage.getItem(PKEY) || '{}'); }catch(e){ return {}; }
+}
+function loadSeen(m){
+  try{ return new Set(JSON.parse(localStorage.getItem(SKEY(m)) || '[]')); }catch(e){ return new Set(); }
+}
+function addSeen(m, keys){
+  const s = loadSeen(m);
+  keys.forEach(k=>s.add(k));
+  try{ localStorage.setItem(SKEY(m), JSON.stringify([...s])); }catch(e){}
+  return s;
+}
+function saveRecord(m, r, keys, detail){
+  const score = Math.round(r.right * 100 / TOTAL);
+  const rec = {
+    mode: m, no: MODES[m].name, score: score, total: TOTAL, right: r.right,
+    wrong: TOTAL - r.blank - r.right, blank: r.blank,
+    time: Date.now(),
+    fresh: freshCount,    // 本次新题道数
+    items: detail || []   // 只存错题与未答题 {k, a}，看详情时按 k 回题库取全文
+  };
+  try{
+    const hist = loadHist();
+    hist.unshift(rec);
+    localStorage.setItem(HKEY, JSON.stringify(hist.slice(0, 60)));
+    const prog = loadProg();
+    const prev = prog[m];
+    if(!prev || score > prev.score) prog[m] = {score: score, time: rec.time, total: TOTAL};
+    localStorage.setItem(PKEY, JSON.stringify(prog));
+  }catch(e){}
+  const seen = addSeen(m, keys);
+  return {score, seen: seen.size};
+}
+function fmtTime(ts){
+  const d = new Date(ts);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function orderSig(rows){
+  return rows.map(q=>q.stem.replace(/\s+/g,'').slice(0,18)).join('|');
+}
+/* 每次打开都重排题序；万一与上次完全一致（极端巧合）则再洗一次，保证两套卷子不会一样 */
+const OKEY = 'xzquiz.lastOrder';
+function arrange(){
+  const ok = OKEY + '.' + modeKey;
+  let ss = shuffle(DATA.single.slice()), ms = shuffle(DATA.multi.slice());
+  let sig = orderSig(ss.concat(ms)), prev = null;
+  try{ prev = localStorage.getItem(ok); }catch(e){}
+  for(let k=0;k<20 && sig===prev;k++){
+    ss = shuffle(DATA.single.slice()); ms = shuffle(DATA.multi.slice());
+    sig = orderSig(ss.concat(ms));
+  }
+  try{ localStorage.setItem(ok, sig); }catch(e){}
+  return {single:ss, multi:ms};
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- 抽题：优先这套卷里还没出现过的 ---------- */
+function drawOne(pool, n, seen, usedStems){
+  const stems = usedStems || new Set();
+  // 同一份卷子里不出现同题干的题（原题库里「国家安全所涵盖的范围」有 3 道，选项不同）
+  const uniq = list => {
+    const local = new Set(), out = [];
+    for (const q of list) {
+      if (stems.has(q.stem) || local.has(q.stem)) continue;
+      local.add(q.stem); out.push(q);
+    }
+    return out;
+  };
+  const unseen = shuffle(uniq(pool.filter(q=>!seen.has(q.k))));
+  const fresh = unseen.slice(0, n);
+  fresh.forEach(q=>stems.add(q.stem));
+  const chosen = new Set(fresh.map(q=>q.k));
+  let fill = [];
+  if(fresh.length < n){
+    fill = shuffle(uniq(pool.filter(q=>!chosen.has(q.k)))).slice(0, n - fresh.length);
+    fill.forEach(q=>stems.add(q.stem));
+  }
+  // 题库被抽干时的兜底：允许重复题干，但仍是不同题目
+  if(fresh.length + fill.length < n){
+    const taken = new Set(fresh.concat(fill).map(q=>q.k));
+    fill = fill.concat(shuffle(pool.filter(q=>!taken.has(q.k))).slice(0, n - fresh.length - fill.length));
+  }
+  return { list: fresh.concat(fill), fresh: fresh.length };
+}
+function drawPaper(mode){
+  const seen = loadSeen(mode), cfg = MODES[mode];
+  const stems = new Set();
+  const a = drawOne(POOL.single, cfg.s, seen, stems);
+  const b = drawOne(POOL.multi, cfg.m, seen, stems);
+  return { single: a.list, multi: b.list, fresh: a.fresh + b.fresh };
+}
+
+/* ---------- 选卷与初始化 ---------- */
+function startQuiz(mode){
+  modeKey = mode;
+  const paper = drawPaper(mode);
+  DATA = { single: paper.single, multi: paper.multi };
+  freshCount = paper.fresh;
+  const arranged = arrange();
+  items = [];
+  arranged.single.forEach(q=>items.push({...q, id: items.length+1, type:'single'}));
+  arranged.multi.forEach(q=>items.push({...q, id: items.length+1, type:'multi'}));
+  N_SINGLE = arranged.single.length;
+  N_MULTI = arranged.multi.length;
+  TOTAL = items.length;
+  answers = new Array(TOTAL).fill('');
+  submitted = false;
+
+  $('#cover').classList.add('hide');
+  $('#detail').classList.add('hide');
+  $('#quizArea').classList.remove('hide');
+  $('#submitbar').classList.remove('hide');
+  $('#btnBack').classList.remove('hide');
+  $('#navlinks').classList.remove('hide');
+  $('.rulebar').classList.remove('hide');
+  $('#subLine').innerHTML = `<b>${MODES[mode].name}</b> &nbsp;·&nbsp; 单选 <b id="subSingle">${N_SINGLE}</b> 题 + 多选 <b id="subMulti">${N_MULTI}</b> 题 &nbsp;·&nbsp; 满分 <b id="subTotal">100</b> 分`;
+  $('#totalCount').textContent = TOTAL;
+  /* 底栏提示整段重建：提交后这里会被替换成得分文案，#barDone/#barLeft 会消失 */
+  $('#barTip').innerHTML = `已选 <b id="barDone">0</b> 题，还有 <b id="barLeft">${TOTAL}</b> 题未作答`;
+  document.title = `习近平新时代思想概论 · ${MODES[mode].name}`;
+
+  const el = $('#result');
+  el.classList.remove('show'); el.innerHTML = '';
+  const sb = $('#btnSubmit');
+  sb.disabled = false; sb.textContent = '提交答卷';
+  $('#btnResetTop').style.display = 'none';
+
+  render();
+  updateCounts();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function backToCover(){
+  itemUnbindAll();
+  modeKey = ''; DATA = null; items = []; answers = []; TOTAL = 0; submitted = false; freshCount = 0;
+  $('#quizArea').classList.add('hide');
+  $('#submitbar').classList.add('hide');
+  $('#btnBack').classList.add('hide');
+  $('#navlinks').classList.add('hide');
+  $('#detail').classList.add('hide');
+  $('#cover').classList.remove('hide');
+  $('#subLine').textContent = `题库 ${POOL_TOTAL} 道 · 两套卷子各算各的进度`;
+  $('#list').innerHTML = '';
+  $('#result').classList.remove('show'); $('#result').innerHTML = '';
+  document.title = '习近平新时代思想概论';
+  renderCover();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function itemUnbindAll(){ /* 旧题的监听随节点一起丢弃 */ }
+
+/* ---------- 封面：两套卷子 + 各自的覆盖进度 + 答题记录 ---------- */
+/* 每套卷的题型配额固定（100 题卷 50+50、50 题卷 25+25），
+   所以「还要几次」按单选、多选各自剩余分别算，取大的那个 */
+function coverStat(mode){
+  const seen = loadSeen(mode), cfg = MODES[mode];
+  const total = seen.size;
+  const leftS = POOL.single.filter(q=>!seen.has(q.k)).length;
+  const leftM = POOL.multi.filter(q=>!seen.has(q.k)).length;
+  const left = leftS + leftM;
+  const times = left > 0 ? Math.max(Math.ceil(leftS / cfg.s), Math.ceil(leftM / cfg.m)) : 0;
+  return { seen: total, left, times, pct: total / POOL_TOTAL * 100 };
+}
+function renderCover(){
+  const prog = loadProg();
+  const cards = Object.keys(MODES).map(mode=>{
+    const cfg = MODES[mode], st = coverStat(mode), p = prog[mode];
+    const full = st.left === 0;
+    return `<button class="mode${full ? ' done' : ''}" type="button" data-mode="${mode}">
+      <div class="mnum">${mode === 'big' ? 'A' : 'B'} · ${cfg.name}</div>
+      <div class="mname">${cfg.s + cfg.m} 题 · 满分 100</div>
+      <div class="mdesc">${cfg.desc}</div>
+      <div class="mcov">
+        <div class="mbar"><div class="mfill" style="width:${st.pct.toFixed(1)}%"></div></div>
+        <div class="mctext"><span>已出现 <b>${st.seen}</b>/${POOL_TOTAL} 题</span><span>${full ? '全部过完了' : `再做 ${st.times} 次`}</span></div>
+      </div>
+      ${p ? `<div class="mstat">最高 ${p.score} 分 · ${fmtTime(p.time)}</div>` : `<span class="mtag">约 ${Math.round((cfg.s+cfg.m) * 0.4)} 分钟</span>`}
+    </button>`;
+  }).join('');
+  $('#modes').innerHTML = cards;
+  const pc = $('#poolCount');
+  if(pc) pc.textContent = POOL_TOTAL;
+
+  const hist = loadHist();
+  let h = `<h3>答题记录 ${hist.length ? `<span>共 ${hist.length} 次</span>` : ''}<span class="hacts">${hist.length ? '<button class="clear" id="btnExportAll" type="button">导出全部</button>' : ''}<button class="clear" id="btnClearHist" type="button">清空记录</button></span></h3>`;
+  if(!hist.length){
+    h += '<div class="hempty">还没有记录，做完一套就会记在这里。</div>';
+  }else{
+    h += '<div class="hlist">' + hist.map((r, i)=>`<div class="hrow" data-i="${i}" role="button" tabindex="0">
+        <span class="hno">${r.no || '旧记录'}</span>
+        <span class="hsc">${r.score} 分</span>
+        <span class="hdet">答对 ${r.right} · 答错 ${r.wrong} · 未答 ${r.blank}（共 ${r.total} 题）</span>
+        <span class="htm">${fmtTime(r.time)}<span class="hgo">查看 ›</span></span>
+      </div>`).join('') + '</div>';
+  }
+  $('#hist').innerHTML = h;
+
+  const clr = $('#btnClearHist');
+  if(clr) clr.addEventListener('click', ()=>{
+    if(!confirm('确定清空全部答题记录？')) return;
+    try{
+      localStorage.removeItem(HKEY); localStorage.removeItem(PKEY);
+      Object.keys(MODES).forEach(m=>localStorage.removeItem(SKEY(m)));
+    }catch(e){}
+    renderCover(); toast('记录已清空');
+  });
+  const exp = $('#btnExportAll');
+  if(exp) exp.addEventListener('click', ()=>exportRecords(loadHist(), false));
+}
+
+/* ---------- 导出记录为 Markdown ---------- */
+function p2(n){ return String(n).padStart(2, '0'); }
+function stampName(d){
+  d = d || new Date();
+  return `${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}`;
+}
+function recToMd(rec, idx){
+  const L = [];
+  L.push(idx != null ? `## 第 ${idx} 次 · ${rec.no || '旧记录'} · ${rec.score} 分` : `## ${rec.no || '旧记录'} · ${rec.score} 分`);
+  L.push('');
+  L.push(`- 时间：${fmtTime(rec.time)}`);
+  L.push(`- 得分：${rec.score} / 100`);
+  L.push(`- 答对 ${rec.right} · 答错 ${rec.wrong} · 未答 ${rec.blank}（共 ${rec.total} 题）`);
+  if(rec.fresh != null) L.push(`- 本次新题：${rec.fresh} 道（题库共 ${POOL_TOTAL} 道，按卷各自累计）`);
+  const items = rec.items || [];
+  L.push('');
+  if(!items.length){
+    L.push(rec.right === rec.total ? '这套全对，没有错题。' : '（这条记录是旧版本存的，没留下错题明细。）');
+    L.push('');
+    return L.join('\n');
+  }
+  L.push(`### 错题与未作答（${items.length} 道）`);
+  L.push('');
+  items.forEach((it, i) => {
+    const q = QMAP.get(it.k);
+    const pick = it.a || '';
+    L.push(`**${i+1}. ${pick ? '答错' : '未作答'}** ${q ? q.stem : `（题库中已找不到此题的键：${it.k}）`}`);
+    L.push('');
+    if(q){
+      q.options.forEach((o, j) => {
+        const l2 = LETTERS[j];
+        const mark = q.answer.includes(l2) ? '  ← 正确答案' : (pick.includes(l2) ? '  ← 你选的' : '');
+        L.push(`- ${l2}. ${o}${mark}`);
+      });
+      L.push('');
+      L.push(`你的答案：${pick || '未作答'}　正确答案：${q.answer}`);
+      if(q.explain) L.push(`解析：${q.explain}`);
+    }
+    L.push('');
+  });
+  return L.join('\n');
+}
+function exportRecords(list, single){
+  if(!list || !list.length){ toast('还没有记录可导出'); return; }
+  const head = ['# 习近平新时代中国特色社会主义思想概论 · 答题记录', '',
+    `导出时间：${fmtTime(Date.now())}　共 ${list.length} 次记录　题库 ${POOL_TOTAL} 道`, ''];
+  const body = single ? recToMd(list[0]) : list.map((r, i) => recToMd(r, list.length - i)).join('\n');
+  const name = single
+    ? `答题记录-${(list[0].no || '记录').replace(/\s+/g, '')}-${stampName(new Date(list[0].time))}.md`
+    : `答题记录-全部-${stampName()}.md`;
+  const blob = new Blob(['\ufeff' + head.join('\n') + '\n' + body], {type: 'text/markdown;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast('已导出 ' + name);
+}
+
+/* ---------- 答题记录详情 ---------- */
+function detailItemHtml(it, idx){
+  const q = QMAP.get(it.k);
+  const picked = it.a || '';
+  if(!q) return `<div class="ditem"><span class="dtag">第 ${idx} 题</span>
+    <div class="dq">这道题在题库里找不到了（${esc(it.k)}），可能是题库重新生成过。</div></div>`;
+  const opts = q.options.map((o, i)=>{
+    const L = LETTERS[i], isAns = q.answer.includes(L), isPick = picked.includes(L);
+    return `<div class="dopt ${isAns ? 'ok' : (isPick ? 'bad' : '')}"><i>${L}</i>${esc(o)}</div>`;
+  }).join('');
+  return `<div class="ditem">
+    <span class="dtag ${picked ? '' : 'blank'}">${picked ? '答错' : '未作答'} · 第 ${idx} 题</span>
+    <div class="dq">${esc(q.stem)}</div>
+    <div class="dopts">${opts}</div>
+    <div class="dline">你的答案 <b>${picked || '未作答'}</b> · 正确答案 <b>${q.answer}</b></div>
+    ${q.explain ? `<div class="dexp">解析：${esc(q.explain)}</div>` : ''}
+  </div>`;
+}
+function openDetail(i){
+  const rec = loadHist()[i];
+  if(!rec) return;
+  const box = $('#detail');
+  let body;
+  if(!rec.items || !rec.items.length){
+    body = rec.right === rec.total
+      ? '<div class="dempty">这套全对，没有错题。</div>'
+      : '<div class="dempty">这条记录是旧版本存的，没留下错题明细。</div>';
+  }else{
+    body = rec.items.map((it, k)=>detailItemHtml(it, k + 1)).join('');
+  }
+  box.innerHTML = `
+    <div class="dhead">
+      <div class="dtitle">${esc(rec.no || '旧记录')} · ${rec.score} 分</div>
+      <div class="dspacer"></div>
+      <div class="dacts">
+        <button class="btn ghost" id="btnExportOne" type="button">导出这份记录</button>
+        <button class="btn ghost" id="btnCloseDetail" type="button">返回主页</button>
+      </div>
+      <div class="dmeta">
+        <span>${fmtTime(rec.time)}</span>
+        <span>答对 <b>${rec.right}</b> · 答错 <b>${rec.wrong}</b> · 未答 <b>${rec.blank}</b>（共 ${rec.total} 题）</span>
+        <span>错题 <b>${(rec.items || []).length}</b> 道</span>
+      </div>
+    </div>` + body;
+  $('#cover').classList.add('hide');
+  $('#quizArea').classList.add('hide');
+  $('#submitbar').classList.add('hide');
+  $('.rulebar').classList.add('hide');
+  box.classList.remove('hide');
+  window.scrollTo({top:0, behavior:'auto'});
+  $('#btnCloseDetail').addEventListener('click', closeDetail);
+  $('#btnExportOne').addEventListener('click', ()=>exportRecords([rec], true));
+}
+function closeDetail(){
+  $('#detail').classList.add('hide');
+  $('.rulebar').classList.remove('hide');
+  $('#cover').classList.remove('hide');
+  renderCover();
+  window.scrollTo({top:0, behavior:'auto'});
+}
+$('#hist').addEventListener('click', e=>{
+  const row = e.target.closest('.hrow');
+  if(row) openDetail(Number(row.dataset.i));
+});
+
+$('#modes').addEventListener('click', e=>{
+  const b = e.target.closest('.mode');
+  if(b) startQuiz(b.dataset.mode);
+});
+$('#btnBack').addEventListener('click', backToCover);
+renderCover();
+
+/* ---------- 渲染 ---------- */
+function optHtml(it, q, o, idx){
+  return `<button class="opt" data-q="${it.id}" data-o="${LETTERS[idx]}" type="button">
+      <i>${LETTERS[idx]}</i><span>${esc(o)}</span></button>`;
+}
+function render(){
+  const list = $('#list');
+  let html = '';
+  let lastType = null;
+  items.forEach(it=>{
+    if(it.type !== lastType){
+      lastType = it.type;
+      html += it.type === 'single'
+        ? `<div class="section-title" id="sec-single"><span class="bar"></span><h2>一、单选题</h2><span class="hint">共 ${N_SINGLE} 题 · 只有一个正确答案</span></div>`
+        : `<div class="section-title" id="sec-multi"><span class="bar"></span><h2>二、多选题</h2><span class="hint">共 ${N_MULTI} 题 · 少选、多选、错选均不得分</span></div>`;
+    }
+    html += `<section class="q" id="q${it.id}" data-id="${it.id}">
+      <div class="qhead">
+        <span class="num">${it.id}</span>
+        <span class="badge ${it.type}">${it.type==='single'?'单选题':'多选题'}</span>
+        <span class="badge src">${(it.src==='自编题'||it.src==='新增')?'自编题':'资料原题'}</span>
+      </div>
+      <p class="stem">${esc(it.stem)}</p>
+      <div class="opts">${it.options.map((o,i)=>optHtml(it,it,o,i)).join('')}</div>
+      <div class="fb"></div>
+    </section>`;
+  });
+  list.innerHTML = html;
+}
+
+/* ---------- 交互 ---------- */
+function answerOf(id){ return answers[id-1]; }
+function updateCounts(){
+  const done = answers.filter(a=>a).length;
+  $('#doneCount').textContent = done;
+  const bd = $('#barDone'), bl = $('#barLeft');
+  if(bd) bd.textContent = done;
+  if(bl) bl.textContent = TOTAL - done;
+  $('#fill').style.width = (done/TOTAL*100).toFixed(1) + '%';
+  $('#pbState').textContent = submitted ? '已提交' : '作答中';
+  const card = q => document.getElementById('q'+q.id);
+  items.forEach(it=>{
+    const c = card(it);
+    if(!c) return;
+    c.classList.toggle('answered', !!answerOf(it.id));
+    c.querySelectorAll('.opt').forEach(b=>{
+      b.classList.toggle('selected', answerOf(it.id).includes(b.dataset.o));
+    });
+  });
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('.opt');
+  if(!btn || submitted) return;
+  const it = items[btn.dataset.q-1], L = btn.dataset.o;
+  const cur = answers[it.id-1] || '';
+  if(it.type === 'single'){
+    answers[it.id-1] = (cur === L) ? '' : L;
+  }else{
+    let set = new Set(cur.split(''));
+    set.has(L) ? set.delete(L) : set.add(L);
+    answers[it.id-1] = [...set].sort().join('');
+  }
+  updateCounts();
+});
+
+/* ---------- 判分 ---------- */
+function judge(){
+  let right = 0, rs = 0, rm = 0, blank = 0;
+  items.forEach(it=>{
+    const a = answers[it.id-1];
+    const ok = a === it.answer;
+    const c = document.getElementById('q'+it.id);
+    c.classList.add('submitted');
+    if(!a){ c.classList.add('blank'); blank++; }
+    else if(ok){ c.classList.add('correct'); }
+    else { c.classList.add('wrong'); }
+    if(ok){ right++; it.type==='single' ? rs++ : rm++; }
+    c.querySelectorAll('.opt').forEach(b=>{
+      const L = b.dataset.o, isAns = it.answer.includes(L), isPick = a.includes(L);
+      b.disabled = true;
+      b.classList.remove('selected');
+      if(isAns) b.classList.add('correct-mark');
+      if(isPick && !isAns) b.classList.add('wrong-mark');
+      if(isPick) b.classList.add('picked');
+    });
+    const fb = c.querySelector('.fb');
+    let res, cls;
+    if(!a){ res = '未作答'; cls = 'na'; }
+    else if(ok){ res = '回答正确'; cls = 'ok'; }
+    else { res = '回答错误'; cls = 'bad'; }
+    fb.innerHTML = `<div class="res ${cls}">${res}${a?` · 你的答案 <b>${a}</b>`:''} · 正确答案 <b>${it.answer}</b></div>
+      <div class="ex"><b>解析：</b>${esc(it.explain || '（暂无解析）')}</div>`;
+  });
+  return {right, rs, rm, blank};
+}
+
+/* ---------- 提交 ---------- */
+$('#btnSubmit').addEventListener('click', ()=>{
+  if(submitted) return;
+  const done = answers.filter(a=>a).length;
+  const left = TOTAL - done;
+  if(left > 0 && !confirm(`还有 ${left} 题未作答，确定要提交吗？`)) return;
+  const r = judge();
+  submitted = true;
+  const keys = items.map(it=>it.k);
+  const detail = items.filter(it=>(answers[it.id-1] || '') !== it.answer)
+                      .map(it=>({k: it.k, a: answers[it.id-1] || ''}));
+  const saved = saveRecord(modeKey, r, keys, detail);
+  const score = saved.score;
+  const el = $('#result');
+  const rate = r.right / TOTAL;
+  const verdict = rate >= 0.85 ? ['优秀，稳', 'good'] : rate >= 0.6 ? ['及格线以上', 'mid'] : ['还得再背背', 'bad'];
+  el.innerHTML = `
+    <div class="scoreline">
+      <span class="score">${score}</span><span class="total">/ 100 分</span>
+      <span class="verdict ${verdict[1]}">${verdict[0]}</span>
+    </div>
+    <div class="breakdown">
+      <span><b>${MODES[modeKey].name}</b></span>
+      <span>本次新题 <b>${freshCount}</b> 道</span>
+      <span>累计已出现 <b>${saved.seen}</b>/${POOL_TOTAL} 题</span>
+      <span>单选题 <b>${r.rs}</b>/${N_SINGLE}</span>
+      <span>多选题 <b>${r.rm}</b>/${N_MULTI}</span>
+      <span>答对 <b>${r.right}</b> 题</span>
+      <span>答错 <b>${TOTAL-r.blank-r.right}</b> 题</span>
+      <span>未作答 <b>${r.blank}</b> 题</span>
+    </div>
+    <div class="acts">
+      <button class="btn ghost" id="btnOnlyWrong">只看错题</button>
+      <button class="btn ghost" id="btnShowAll">查看全部</button>
+      <button class="btn primary" id="btnReset">重新作答</button>
+    </div>`;
+  el.classList.add('show');
+  $('#btnSubmit').disabled = true;
+  $('#btnSubmit').textContent = '已提交';
+  $('#btnResetTop').style.display = '';
+  $('#barTip').innerHTML = `本次得分 <b>${score}</b> 分`;
+  updateCounts();
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  $('#btnOnlyWrong').addEventListener('click', ()=>{
+    items.forEach(it=>{
+      const c = document.getElementById('q'+it.id);
+      c.style.display = (answers[it.id-1] === it.answer) ? 'none' : '';
+    });
+    document.querySelectorAll('.section-title').forEach(t=>{
+      let n = t.nextElementSibling, any = false;
+      while(n && !n.classList.contains('section-title')){
+        if(n.style.display !== 'none') any = true;
+        n = n.nextElementSibling;
+      }
+      t.style.display = any ? '' : 'none';
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+    toast('已隐藏答对的题目');
+  });
+  $('#btnShowAll').addEventListener('click', ()=>{
+    items.forEach(it=>document.getElementById('q'+it.id).style.display='');
+    document.querySelectorAll('.section-title').forEach(t=>t.style.display='');
+    toast('显示全部题目');
+  });
+  $('#btnReset').addEventListener('click', resetAll);
+});
+$('#btnResetTop').addEventListener('click', resetAll);
+
+function resetAll(){
+  submitted = false;
+  answers.fill('');
+  items.forEach(it=>{
+    const c = document.getElementById('q'+it.id);
+    c.className = 'q'; c.style.display = '';
+    c.querySelector('.fb').innerHTML = '';
+    c.querySelectorAll('.opt').forEach(b=>{
+      b.disabled = false;
+      b.className = 'opt';
+    });
+  });
+  const el = $('#result');
+  el.classList.remove('show'); el.innerHTML = '';
+  const sb = $('#btnSubmit');
+  sb.disabled = false; sb.textContent = '提交答卷';
+  $('#btnResetTop').style.display = 'none';
+  $('#barTip').innerHTML = `已选 <b id="barDone">0</b> 题，还有 <b id="barLeft">${TOTAL}</b> 题未作答`;
+  updateCounts();
+  window.scrollTo({top:0, behavior:'smooth'});
+  toast('已重置，可以重新作答');
+}
+
+/* 默认停在选择页，选卷后由 startQuiz() 初始化题目 *//* 白天 / 夜间切换 */
+$('#btnTheme').addEventListener('click', ()=>{
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try{ localStorage.setItem(TKEY, next); }catch(e){}
+});
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

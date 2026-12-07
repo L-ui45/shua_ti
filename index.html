@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在线答题 · 刷卡刷题</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+background:radial-gradient(1200px 600px at 20% -10%,#1d3b66 0%,#0b1220 55%,#070b12 100%);color:#e8eef7;
+display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.wrap{width:100%;max-width:960px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+.sub{color:#9fb0c6;font-size:14px;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:block;padding:22px 20px;border-radius:14px;text-decoration:none;color:inherit;
+background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+border:1px solid rgba(255,255,255,.12);transition:.18s;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+a.card:hover{transform:translateY(-3px);border-color:rgba(120,170,255,.5);background:linear-gradient(160deg,rgba(120,170,255,.18),rgba(255,255,255,.04))}
+.tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(120,170,255,.18);color:#a8c6ff;margin-bottom:10px}
+.card h2{margin:0 0 8px;font-size:18px}
+.card p{margin:0;font-size:13px;color:#9fb0c6;line-height:1.6}
+.foot{margin-top:28px;font-size:12px;color:#6c7c92}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>在线答题</h1>
+  <div class="sub">三套题库互相独立，各自随机抽题、各自记录进度</div>
+  <div class="cards">
+    <a class="card" href="军事理论在线答题.html">
+      <div class="tag">题库 1101 道</div>
+      <h2>军事理论</h2>
+      <p>单选 + 多选，100 题卷 / 50 题卷两套；含逐题解析与答题记录导出。</p>
+    </a>
+    <a class="card" href="习思想概论在线答题.html">
+      <div class="tag">题库 100 道</div>
+      <h2>习思想概论</h2>
+      <p>单选 + 多选各 50 道，资料原题与自编题混合，答案解析逐项说明。</p>
+    </a>
+    <a class="card" href="习思想概论官方题库在线答题.html">
+      <div class="tag">题库 1229 道</div>
+      <h2>习思想概论 · 官方题库</h2>
+      <p>老师发布的导论与第 1–17 章原题，单选 / 多选 / 判断三类，题量大、抽题不重复。</p>
+    </a>
+  </div>
+  <div class="foot">进度保存在各自浏览器的本地存储里，换设备或清缓存会重新开始。</div>
+</div>
+</body>
+</html>
